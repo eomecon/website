@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { dict, LOCALES, type Locale } from '../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const t = dict(lang);
+---
+
+<Layout title={`${t['about.title']} - ${t['site.title']}`} lang={lang}>
+  <section class="py-8 max-w-3xl">
+    <h1 class="text-3xl font-bold mb-6">{t['about.title']}</h1>
+    <p class="text-lg mb-6" style="color: var(--color-text-secondary)">
+      {t['about.intro']}
+    </p>
+    <div class="space-y-4">
+      <p>{t['about.body1']}</p>
+      <p>{t['about.body2']}</p>
+    </div>
+    <div class="mt-8">
+      <h2 class="text-xl font-semibold mb-4">{t['about.contact']}</h2>
+      <ul class="space-y-2" style="color: var(--color-text-secondary)">
+        <li>
+          <a href="mailto:hyhoofor@gmail.com">
+            {t['about.email']}: hyhoofor@gmail.com
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/eomecon" target="_blank" rel="noopener noreferrer">
+            GitHub: @eomecon
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Layout>

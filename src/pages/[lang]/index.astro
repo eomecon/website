@@ -1,23 +1,24 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import en from '../../i18n/en.json';
+import { dict, LOCALES, type Locale } from '../../i18n';
 
-const t = en;
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const t = dict(lang);
 ---
 
-<Layout title={t['site.title']} lang="en">
+<Layout title={t['site.title']} lang={lang}>
   <section class="hero">
     <div class="hero-content fade-in">
       <h1 class="hero-title">
         <span class="gradient-text">{t['home.greeting']}</span>
       </h1>
-      <p class="hero-subtitle">
-        {t['home.intro']}
-      </p>
+      <p class="hero-subtitle">{t['home.intro']}</p>
       <div class="hero-cta">
-        <a href="/en/projects" class="btn-primary">
-          {t['home.viewAllProjects']}
-        </a>
+        <a href={`/${lang}/projects`} class="btn-primary">{t['home.viewAllProjects']}</a>
       </div>
     </div>
   </section>
@@ -26,30 +27,34 @@ const t = en;
     <div class="feature-grid">
       <div class="feature-card slide-up">
         <div class="feature-icon">⚡</div>
-        <h3>Zero Dependencies</h3>
-        <p>Single binary, no Python/Docker required, minimal memory footprint</p>
+        <h3>{t['home.feature1.title']}</h3>
+        <p>{t['home.feature1.body']}</p>
       </div>
       <div class="feature-card slide-up delay-1">
         <div class="feature-icon">🔧</div>
-        <h3>Go Ecosystem</h3>
-        <p>Built with Go for type safety, performance, and easy deployment</p>
+        <h3>{t['home.feature2.title']}</h3>
+        <p>{t['home.feature2.body']}</p>
       </div>
       <div class="feature-card slide-up delay-2">
         <div class="feature-icon">🎯</div>
-        <h3>Developer First</h3>
-        <p>CLI native, API friendly, embeddable or standalone</p>
+        <h3>{t['home.feature3.title']}</h3>
+        <p>{t['home.feature3.body']}</p>
       </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  /* 整页一屏适配：hero 与特性卡片共享 100vh - header */
+  /* 首页一屏：main 撑满 header 与 footer 之间的空间，页脚不被挤到折叠线以下 */
+  :global(body) {
+    min-height: 100vh;
+  }
+
   :global(main) {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: calc(100vh - 4rem);
+    min-height: 0;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
   }
@@ -138,45 +143,30 @@ const t = en;
     line-height: 1.5;
   }
 
-  /* Animations */
   .fade-in {
     animation: fadeIn 0.8s ease-out;
   }
 
   .slide-up {
-    animation: slideUp 0.6s ease-out;
+    animation: slideUp 0.6s ease-out both;
   }
 
   .delay-1 {
     animation-delay: 0.2s;
-    animation-fill-mode: both;
   }
 
   .delay-2 {
     animation-delay: 0.4s;
-    animation-fill-mode: both;
   }
 
   @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes slideUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   @media (max-width: 768px) {
@@ -187,12 +177,12 @@ const t = en;
     .hero-title {
       font-size: 2rem;
     }
-    
+
     .hero-subtitle {
       font-size: 1rem;
       margin-bottom: 1rem;
     }
-    
+
     .feature-grid {
       grid-template-columns: 1fr;
       gap: 0.75rem;

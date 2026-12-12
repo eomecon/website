@@ -1,9 +1,148 @@
 ---
+import { dict, type Locale } from '../i18n';
+
+interface Props {
+  lang?: string;
+}
+
+const lang = (Astro.props.lang || 'zh') as Locale;
+const t = dict(lang);
 const year = new Date().getFullYear();
+
+const projectLinks = ['silphium', 'xylem', 'mink', 'heron'].map((slug) => ({
+  href: `/${lang}/projects/${slug}`,
+  label: slug.charAt(0).toUpperCase() + slug.slice(1),
+}));
+
+const sourceLinks = [
+  { href: 'https://github.com/eomecon', label: 'GitHub' },
+  { href: 'https://gitee.com/eomecon', label: 'Gitee' },
+  { href: 'https://gitcode.com/eomecon', label: 'GitCode' },
+];
 ---
 
-<footer class="border-t py-3 mt-auto" style="border-color: var(--color-border)">
-  <div class="container mx-auto px-4 max-w-5xl text-center text-sm" style="color: var(--color-secondary)">
-    <p>© {year} eomecon. MIT License. <a href="https://github.com/eomecon" class="no-underline" style="color: var(--color-secondary)">GitHub</a></p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href={`/${lang}`} class="footer-logo">eomecon</a>
+      <span class="footer-tagline">{t['footer.tagline']}</span>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <div class="footer-group">
+        {projectLinks.map((p) => <a href={p.href}>{p.label}</a>)}
+      </div>
+      <div class="footer-group">
+        {sourceLinks.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+        ))}
+      </div>
+      <div class="footer-group">
+        <a href={`/${lang}/about`}>{t['nav.about']}</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© {year} eomecon</span>
+    <span class="footer-dot">·</span>
+    <span>MIT License</span>
+    <span class="footer-dot">·</span>
+    <span>{t['footer.built']}</span>
   </div>
 </footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    padding: 1.25rem 1rem 0.875rem;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .footer-logo {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    text-decoration: none;
+    line-height: 1.2;
+  }
+
+  .footer-logo:hover {
+    color: var(--color-primary);
+  }
+
+  .footer-tagline {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.75rem;
+  }
+
+  .footer-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.9rem;
+  }
+
+  .footer-group a {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .footer-group a:hover {
+    color: var(--color-primary);
+  }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0.85rem auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+  }
+
+  .footer-dot {
+    opacity: 0.5;
+  }
+
+  @media (max-width: 640px) {
+    .site-footer {
+      padding: 1rem 1rem 0.75rem;
+    }
+    .footer-inner {
+      gap: 0.75rem;
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .footer-nav {
+      gap: 0.5rem 1.25rem;
+    }
+  }
+</style>

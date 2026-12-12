@@ -1,29 +1,36 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { projects } from '../../../data/projects';
-import en from '../../../i18n/en.json';
+import { localizedProject } from '../../../data/localize';
+import { dict, LOCALES, type Locale } from '../../../i18n';
 
 export function getStaticPaths() {
-  return projects.map((project) => ({
-    params: { slug: project.slug },
-    props: { project },
-  }));
+  return LOCALES.flatMap((lang) =>
+    projects.map((project) => ({
+      params: { lang, slug: project.slug },
+      props: { project },
+    })),
+  );
 }
 
-const { project } = Astro.props;
-const t = en;
+const lang = Astro.params.lang as Locale;
+const t = dict(lang);
+const project = localizedProject(Astro.props.project, lang);
+const isEn = lang === 'en';
+const label = (pair: { zh: string; en: string }) => (isEn ? pair.en : pair.zh);
+const features = project.features ? (isEn ? project.features.en : project.features.zh) : [];
 ---
 
-<Layout title={`${project.name} - ${t['site.title']}`} lang="en">
+<Layout title={`${project.name} - ${t['site.title']}`} lang={lang}>
   <article class="py-8">
-    <a href="/en/projects" class="text-sm mb-4 inline-block" style="color: var(--color-secondary)">
+    <a href={`/${lang}/projects`} class="text-sm mb-4 inline-block" style="color: var(--color-text-muted)">
       ← {t['nav.projects']}
     </a>
     <h1 class="text-4xl font-bold mb-4">{project.name}</h1>
-    <p class="text-xl mb-8" style="color: var(--color-secondary)">
-      {project.description.en}
+    <p class="text-xl mb-8" style="color: var(--color-text-secondary)">
+      {label(project.description)}
     </p>
-    
+
     <div class="mb-8 flex flex-wrap gap-3">
       <a
         href={project.github}
@@ -64,23 +71,16 @@ const t = en;
     </div>
 
     <div class="flex flex-wrap gap-2">
-      {project.tags.map((tag) => (
-        <span
-          class="text-sm px-3 py-1 rounded-full"
-          style="background: var(--color-border); color: var(--color-text)"
-        >
-          {tag}
-        </span>
-      ))}
+      {project.tags.map((tag) => <span class="tag">{tag}</span>)}
     </div>
 
     {project.features && (
       <section class="mt-12">
         <h2 class="text-2xl font-bold mb-4">{t['projects.features']}</h2>
         <ul class="space-y-3">
-          {project.features.en.map((feature) => (
+          {features.map((feature: string) => (
             <li class="flex gap-3">
-              <span style="color: var(--color-secondary)">—</span>
+              <span style="color: var(--color-text-muted)">—</span>
               <span>{feature}</span>
             </li>
           ))}
@@ -104,8 +104,8 @@ const t = en;
               {project.databases.map((db) => (
                 <tr style="border-bottom: 1px solid var(--color-border)">
                   <td class="py-2 pr-4"><code>{db.type}</code></td>
-                  <td class="py-2 pr-4" style="color: var(--color-secondary)">{db.port}</td>
-                  <td class="py-2" style="color: var(--color-secondary)">{db.note.en}</td>
+                  <td class="py-2 pr-4" style="color: var(--color-text-secondary)">{db.port}</td>
+                  <td class="py-2" style="color: var(--color-text-secondary)">{label(db.note)}</td>
                 </tr>
               ))}
             </tbody>

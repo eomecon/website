@@ -1,21 +1,18 @@
 ---
-import zh from '../i18n/zh.json';
-import en from '../i18n/en.json';
+import { dict, LOCALES, LOCALE_LABELS, LOCALE_SHORT, type Locale } from '../i18n';
 
 interface Props {
   lang: string;
 }
 
-const { lang } = Astro.props;
-const t = lang === 'en' ? en : zh;
-
+const lang = Astro.props.lang as Locale;
+const t = dict(lang);
 const currentPath = Astro.url.pathname;
-const otherLang = lang === 'zh' ? 'en' : 'zh';
 
-// Calculate the same page in the other language
-function getOtherLangUrl(): string {
-  const pathWithoutLang = currentPath.replace(/^\/(zh|en)/, '') || '/';
-  return `/${otherLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+/** 同一页面在另一个语言下的地址：去掉语言前缀再拼 */
+function pathFor(target: Locale): string {
+  const rest = currentPath.replace(new RegExp(`^/(${LOCALES.join('|')})(?=/|$)`), '');
+  return `/${target}${rest === '' ? '' : rest}`;
 }
 ---
 
@@ -25,18 +22,32 @@ function getOtherLangUrl(): string {
       {t['site.title']}
     </a>
     <div class="flex items-center gap-6">
-      <a href={`/${lang}`} class="text-sm font-medium no-underline" style="color: var(--color-text-secondary)">
+      <a href={`/${lang}`} class="nav-link">
         {t['nav.home']}
       </a>
-      <a href={`/${lang}/projects`} class="text-sm font-medium no-underline" style="color: var(--color-text-secondary)">
+      <a href={`/${lang}/projects`} class="nav-link">
         {t['nav.projects']}
       </a>
-      <a href={`/${lang}/about`} class="text-sm font-medium no-underline" style="color: var(--color-text-secondary)">
+      <a href={`/${lang}/about`} class="nav-link">
         {t['nav.about']}
       </a>
-      <a href={getOtherLangUrl()} class="btn-ghost text-xs">
-        {t['lang.switch']}
-      </a>
+
+      <details class="lang-menu">
+        <summary class="btn-ghost text-xs" aria-label="Language">
+          {LOCALE_SHORT[lang]}
+          <span class="caret">▾</span>
+        </summary>
+        <ul class="lang-list">
+          {LOCALES.map((code) => (
+            <li>
+              <a href={pathFor(code)} class:list={['lang-item', { current: code === lang }]}>
+                {LOCALE_LABELS[code]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+
       <button
         id="theme-toggle"
         class="btn-ghost p-2 cursor-pointer"
@@ -62,6 +73,17 @@ function getOtherLangUrl(): string {
 </header>
 
 <style>
+  .nav-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: var(--color-text);
+  }
+
   .sun-icon, .moon-icon {
     display: block;
   }
@@ -73,5 +95,61 @@ function getOtherLangUrl(): string {
   }
   :global(.dark) .moon-icon {
     display: none;
+  }
+
+  .lang-menu {
+    position: relative;
+  }
+
+  .lang-menu summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .lang-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .caret {
+    font-size: 0.6rem;
+    opacity: 0.6;
+  }
+
+  .lang-list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 11rem;
+    margin: 0;
+    padding: 0.35rem;
+    list-style: none;
+    background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    z-index: 60;
+  }
+
+  .lang-item {
+    display: block;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-radius: 6px;
+  }
+
+  .lang-item:hover {
+    background: var(--color-card-hover);
+    color: var(--color-text);
+  }
+
+  .lang-item.current {
+    color: var(--color-primary);
+    font-weight: 500;
   }
 </style>

@@ -1,22 +1,35 @@
 ---
-// For static sites, use client-side language detection
+// 静态站点：客户端按浏览器语言选择入口
 ---
 
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Redirecting...</title>
+  <title>eomecon</title>
   <script is:inline>
-    const lang = navigator.language || navigator.languages?.[0] || 'zh';
-    const targetLocale = lang.startsWith('en') ? 'en' : 'zh';
-    window.location.replace('/' + targetLocale);
+    // 语言映射与 src/i18n 的 pickLocale 保持一致
+    const langs = navigator.languages && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || 'zh'];
+    const pick = (tag) => {
+      const t = (tag || '').toLowerCase();
+      if (t.startsWith('zh')) {
+        if (t.includes('tw') || t.includes('hant-tw')) return 'zh-TW';
+        if (t.includes('hk') || t.includes('mo') || t.includes('hant-hk')) return 'zh-HK';
+        return 'zh';
+      }
+      if (t.startsWith('en')) return 'en';
+      return '';
+    };
+    const target = langs.map(pick).find(Boolean) || 'zh';
+    window.location.replace('/' + target);
   </script>
   <noscript>
     <meta http-equiv="refresh" content="0;url=/zh">
   </noscript>
 </head>
 <body>
-  <p>Redirecting...</p>
+  <p>Redirecting…</p>
 </body>
 </html>

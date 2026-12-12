@@ -2,17 +2,27 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Starfield from '../components/Starfield.astro';
+import { HTML_LANG, LOCALES, type Locale } from '../i18n';
 
 interface Props {
   title: string;
   lang?: string;
 }
 
-const { title, lang = 'zh' } = Astro.props;
+const lang = (Astro.props.lang || 'zh') as Locale;
+const { title } = Astro.props;
+
+/** 同一页在其它语言下的地址，用于 hreflang */
+const rest = Astro.url.pathname.replace(new RegExp(`^/(${LOCALES.join('|')})(?=/|$)`), '');
+const alternates = LOCALES.map((code) => ({
+  code,
+  href: `/${code}${rest === '' ? '' : rest}`,
+}));
 ---
 
 <!doctype html>
-<html lang={lang} class="h-full">
+<html lang={HTML_LANG[lang]} class="h-full">
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content="eomecon - AI tool developer" />
@@ -21,6 +31,10 @@ const { title, lang = 'zh' } = Astro.props;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={a.code} href={a.href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href="/zh" />
     <title>{title}</title>
     <script is:inline>
       // Theme initialization - runs before render to prevent flash
@@ -31,11 +45,12 @@ const { title, lang = 'zh' } = Astro.props;
     </script>
   </head>
   <body class="min-h-full flex flex-col">
+    <Starfield />
     <Header lang={lang} />
     <main class="flex-1 container mx-auto px-4 py-8 max-w-5xl">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
     <script is:inline>
       // Theme toggle handler
       document.addEventListener('DOMContentLoaded', () => {

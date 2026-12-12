@@ -3,27 +3,22 @@ import type { Project } from '../data/projects';
 
 interface Props {
   project: Project;
+  /** 已按当前语言解析好的一句话介绍 */
+  desc: string;
   lang: string;
 }
 
-const { project, lang } = Astro.props;
+const { project, desc, lang } = Astro.props;
 ---
 
 <a
   href={`/${lang}/projects/${project.slug}`}
   class="project-card block no-underline"
 >
-  <h3 class="text-xl font-semibold mb-3" style="color: var(--color-text)">
+  <h3 class="text-xl font-semibold mb-2" style="color: var(--color-text)">
     {project.name}
   </h3>
-  <p class="mb-4 text-sm" style="color: var(--color-text-secondary)">
-    {project.description[lang as 'zh' | 'en']}
+  <p class="text-sm" style="color: var(--color-text-secondary)">
+    {desc}
   </p>
-  <div class="flex flex-wrap gap-2">
-    {project.tags.map((tag) => (
-      <span class="tag">
-        {tag}
-      </span>
-    ))}
-  </div>
 </a>

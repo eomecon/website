@@ -13,7 +13,7 @@ export default defineConfig({
   },
   i18n: {
     defaultLocale: 'zh',
-    locales: ['zh', 'en'],
+    locales: ['zh', 'zh-HK', 'zh-TW', 'en'],
     routing: {
       prefixDefaultLocale: true,
     },
