@@ -15,7 +15,9 @@ const otherLang = lang === 'zh' ? 'en' : 'zh';
 
 // Calculate the same page in the other language
 function getOtherLangUrl(): string {
-  const pathWithoutLang = currentPath.replace(/^\/(zh|en)/, '') || '/';
+  // Remove base path and language prefix
+  const pathWithoutBase = currentPath.replace(new RegExp(`^${base}`), '') || '/';
+  const pathWithoutLang = pathWithoutBase.replace(/^\/(zh|en)/, '') || '/';
   return `${base}/${otherLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
 }
 ---

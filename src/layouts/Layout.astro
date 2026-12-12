@@ -9,6 +9,7 @@ interface Props {
 }
 
 const { title, lang = 'zh' } = Astro.props;
+const base = import.meta.env.BASE_URL;
 ---
 
 <!doctype html>
@@ -17,7 +18,7 @@ const { title, lang = 'zh' } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="description" content="eomecon - AI tool developer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{title}</title>
     <script is:inline>
       // Theme initialization - runs before render to prevent flash
