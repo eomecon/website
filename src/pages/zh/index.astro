@@ -8,37 +8,46 @@ const t = zh;
 ---
 
 <Layout title={t['site.title']} lang="zh">
-  <section class="py-16 text-center">
-    <h1 class="text-4xl font-bold mb-4">
+  <section class="py-20 text-center">
+    <h1 class="text-5xl font-bold mb-6">
       {t['home.greeting']} <span style="color: var(--color-primary)">eomecon</span>
     </h1>
-    <p class="text-xl max-w-2xl mx-auto" style="color: var(--color-secondary)">
+    <p class="text-xl max-w-2xl mx-auto mb-10" style="color: var(--color-text-secondary)">
       {t['home.intro']}
     </p>
-    <div class="mt-8">
+    <div class="flex gap-4 justify-center">
       <a
         href="/zh/projects"
-        class="inline-block px-6 py-3 rounded-lg no-underline font-medium"
-        style="background: var(--color-primary); color: white"
+        class="btn-primary inline-block"
       >
         {t['home.viewAllProjects']}
       </a>
     </div>
   </section>
 
-  <section class="py-12">
-    <h2 class="text-2xl font-bold mb-8 text-center" style="color: var(--color-text)">
+  <section class="py-16">
+    <h2 class="text-3xl font-bold mb-10 text-center" style="color: var(--color-text)">
       {t['nav.projects']}
     </h2>
-    <div class="max-w-3xl mx-auto mb-8 p-6 rounded-lg" style="background: var(--color-card); border: 1px solid var(--color-border)">
-      <h3 class="text-lg font-semibold mb-4" style="color: var(--color-text)">选型指南</h3>
-      <ul class="space-y-3 text-sm" style="color: var(--color-secondary)">
-        <li><strong style="color: var(--color-text)">想本地对话并保留记忆</strong> → 用 <a href="/zh/projects/silphium" style="color: var(--color-primary)">Silphium</a>：终端里的个人 agent，内容落进 SurrealDB，记忆与上下文都可检索</li>
-        <li><strong style="color: var(--color-text)">想让现有工具接入任意模型</strong> → 用 <a href="/zh/projects/xylem" style="color: var(--color-primary)">Xylem</a>：统一流量入口，Claude Code、Codex、OpenCode 直接接入，协议自动转换</li>
-        <li><strong style="color: var(--color-text)">在写 Agent 需要操作数据库</strong> → 用 <a href="/zh/projects/mink" style="color: var(--color-primary)">Mink</a>：面向 agent 的数据库 CLI 与 Go 库，支持多种数据库和 SSH 跳板</li>
-        <li><strong style="color: var(--color-text)">想跑编码基准或嵌入 agent 循环</strong> → 用 <a href="/zh/projects/heron" style="color: var(--color-primary)">Heron</a>：CLI 与 Go 库双入口，附 SWE-bench 批量跑分</li>
+    
+    <div class="selection-guide max-w-3xl mx-auto mb-12">
+      <h3 class="text-xl font-semibold mb-6" style="color: var(--color-text)">选型指南</h3>
+      <ul class="space-y-0">
+        <li>
+          <strong style="color: var(--color-text)">想本地对话并保留记忆</strong> → 用 <a href="/zh/projects/silphium">Silphium</a>：终端里的个人 agent，内容落进 SurrealDB，记忆与上下文都可检索
+        </li>
+        <li>
+          <strong style="color: var(--color-text)">想让现有工具接入任意模型</strong> → 用 <a href="/zh/projects/xylem">Xylem</a>：统一流量入口，Claude Code、Codex、OpenCode 直接接入，协议自动转换
+        </li>
+        <li>
+          <strong style="color: var(--color-text)">在写 Agent 需要操作数据库</strong> → 用 <a href="/zh/projects/mink">Mink</a>：面向 agent 的数据库 CLI 与 Go 库，支持多种数据库和 SSH 跳板
+        </li>
+        <li>
+          <strong style="color: var(--color-text)">想跑编码基准或嵌入 agent 循环</strong> → 用 <a href="/zh/projects/heron">Heron</a>：CLI 与 Go 库双入口，附 SWE-bench 批量跑分
+        </li>
       </ul>
     </div>
+
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {projects.map((project) => (
         <ProjectCard project={project} lang="zh" />

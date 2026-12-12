@@ -11,21 +11,17 @@ const { project, lang } = Astro.props;
 
 <a
   href={`/${lang}/projects/${project.slug}`}
-  class="block p-6 rounded-lg no-underline transition-transform hover:scale-[1.02]"
-  style="background: var(--color-card); border: 1px solid var(--color-border)"
+  class="project-card block no-underline"
 >
-  <h3 class="text-xl font-semibold mb-2" style="color: var(--color-text)">
+  <h3 class="text-xl font-semibold mb-3" style="color: var(--color-text)">
     {project.name}
   </h3>
-  <p class="mb-4" style="color: var(--color-secondary)">
+  <p class="mb-4 text-sm" style="color: var(--color-text-secondary)">
     {project.description[lang as 'zh' | 'en']}
   </p>
   <div class="flex flex-wrap gap-2">
     {project.tags.map((tag) => (
-      <span
-        class="text-xs px-2 py-1 rounded"
-        style="background: var(--color-border); color: var(--color-text)"
-      >
+      <span class="tag">
         {tag}
       </span>
     ))}
