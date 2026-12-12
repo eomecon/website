@@ -44,23 +44,31 @@ const t = en;
 </Layout>
 
 <style>
-  .hero {
-    min-height: 70vh;
+  /* 整页一屏适配：hero 与特性卡片共享 100vh - header */
+  :global(main) {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
+    min-height: calc(100vh - 4rem);
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .hero {
+    flex: 0 0 auto;
     text-align: center;
-    padding: 4rem 1rem;
+    padding: 2rem 1rem 1.5rem;
   }
 
   .hero-content {
     max-width: 800px;
+    margin: 0 auto;
   }
 
   .hero-title {
-    font-size: 4rem;
+    font-size: clamp(2rem, 5vw, 3.5rem);
     font-weight: 600;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
     letter-spacing: -0.04em;
     line-height: 1.1;
   }
@@ -73,9 +81,9 @@ const t = en;
   }
 
   .hero-subtitle {
-    font-size: 1.5rem;
+    font-size: clamp(1rem, 2vw, 1.25rem);
     color: var(--color-text-secondary);
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.5rem;
     line-height: 1.6;
   }
 
@@ -86,22 +94,24 @@ const t = en;
   }
 
   .features {
-    padding: 4rem 1rem;
+    flex: 0 0 auto;
+    padding: 1.5rem 1rem 2rem;
     max-width: 1200px;
     margin: 0 auto;
+    width: 100%;
   }
 
   .feature-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
   }
 
   .feature-card {
     background: var(--color-card);
     border: 1px solid var(--color-border);
     border-radius: 12px;
-    padding: 2rem;
+    padding: 1.25rem;
     transition: all 0.3s ease;
   }
 
@@ -112,19 +122,20 @@ const t = en;
   }
 
   .feature-icon {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
   }
 
   .feature-card h3 {
-    font-size: 1.25rem;
-    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
     color: var(--color-text);
   }
 
   .feature-card p {
+    font-size: 0.875rem;
     color: var(--color-text-secondary);
-    line-height: 1.6;
+    line-height: 1.5;
   }
 
   /* Animations */
@@ -169,16 +180,30 @@ const t = en;
   }
 
   @media (max-width: 768px) {
+    .hero {
+      padding: 1.5rem 1rem 1rem;
+    }
+
     .hero-title {
-      font-size: 2.5rem;
+      font-size: 2rem;
     }
     
     .hero-subtitle {
-      font-size: 1.25rem;
+      font-size: 1rem;
+      margin-bottom: 1rem;
     }
     
     .feature-grid {
       grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .feature-card {
+      padding: 1rem;
+    }
+
+    .features {
+      padding: 1rem 1rem 1.5rem;
     }
   }
 </style>
