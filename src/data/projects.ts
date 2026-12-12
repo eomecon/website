@@ -15,6 +15,8 @@ export interface Project {
     en: string;
   };
   github: string;
+  gitee?: string;
+  gitcode?: string;
   tags: string[];
   // Detail sections. Only projects with content get them; the card grid and
   // the detail page read the same record.
@@ -36,6 +38,8 @@ export const projects: Project[] = [
       en: 'One local gateway for multiple LLM vendors; Claude Code, Codex, OpenCode, omp and Hermes Agent connect directly, with OpenAI / Anthropic / Responses protocols translated automatically',
     },
     github: 'https://github.com/eomecon/xylem',
+    gitee: 'https://gitee.com/eomecon/xylem',
+    gitcode: 'https://gitcode.com/eomecon/xylem',
     tags: ['AI', 'Gateway', 'Router', 'Protocol', 'Go'],
     features: {
       zh: [
@@ -73,6 +77,8 @@ xylem setup --agent codex --model auto       # 非交互写入`,
       en: 'Lightweight database CLI and Go library for agents, supporting multiple databases and SSH tunneling',
     },
     github: 'https://github.com/eomecon/mink',
+    gitee: 'https://gitee.com/eomecon/mink',
+    gitcode: 'https://gitcode.com/eomecon/mink',
     tags: ['Database', 'CLI', 'Go'],
     features: {
       zh: [
