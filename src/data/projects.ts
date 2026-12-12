@@ -29,14 +29,41 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: 'xylem-gateway',
-    name: 'Xylem Gateway',
+    slug: 'xylem',
+    name: 'Xylem',
     description: {
-      zh: 'AI CLI 接入层，统一多模型厂商到本地端点，支持协议转换与智能路由',
-      en: 'AI CLI gateway that unifies multiple LLM vendors to a local endpoint with protocol conversion and smart routing',
+      zh: '把多个模型厂商统一到一个本地端点，Claude Code、Codex、OpenCode、omp、Hermes Agent 直接接入，自动转换 OpenAI / Anthropic / Responses 协议',
+      en: 'One local gateway for multiple LLM vendors; Claude Code, Codex, OpenCode, omp and Hermes Agent connect directly, with OpenAI / Anthropic / Responses protocols translated automatically',
     },
-    github: 'https://github.com/eomecon/xylem-gateway',
-    tags: ['AI', 'Gateway', 'XGo'],
+    github: 'https://github.com/eomecon/xylem',
+    tags: ['AI', 'Gateway', 'Router', 'Protocol', 'Go'],
+    features: {
+      zh: [
+        '一个本地端点接多家厂商，按模型名与冷却状态自动路由、失败即降级并打上 x_fallback 标记',
+        '协议互转：OpenAI Chat、Anthropic Messages、OpenAI Responses 三个入口，请求与流式响应都转',
+        '真流式转发：stream 请求代上游走 SSE 并逐块回传，首帧近实时',
+        '一键接入 Agent：xylem tui 选 Agent 与模型并写入配置，未安装或可更新时按 Enter 直接装',
+        '全局冷却与请求统计：某厂商失败即冷却，统计、改道与失败原因在 Web 控制台可见',
+        '单二进制，网关与配置 CLI 同一个文件；安装脚本按地区自动选 GitHub / Gitee / GitCode 源',
+      ],
+      en: [
+        'One local endpoint for many vendors; routes by model name and cooldown state, falls back on failure and tags the response with x_fallback',
+        'Protocol translation across OpenAI Chat, Anthropic Messages and OpenAI Responses, for both requests and streamed responses',
+        'True streaming: stream requests go upstream over SSE and are relayed chunk by chunk, near-real-time first token',
+        'One-command agent wiring: xylem tui picks the agent and model and writes the config; press Enter to install missing or outdated agents',
+        'Global cooldown and request stats: a failing vendor is cooled down, and stats, reroutes and failure reasons show in the web console',
+        'A single binary holding both the gateway and the setup CLI; the install script picks GitHub, Gitee or GitCode by region',
+      ],
+    },
+    install: [
+      'curl -fsSL https://eomecon.com/xylem/install.sh | sh',
+      'curl -fsSL https://eomecon.com/xylem/install.sh | sh -s -- --repo gitee',
+      'curl -fsSL https://eomecon.com/xylem/install.sh | sh -s -- --repo gitcode',
+    ],
+    usage: `xylem serve                                  # 启动网关，默认 127.0.0.1:10178
+xylem tui                                    # 交互式：选 Agent 与模型，写入配置
+xylem status                                 # 网关状态、可用模型、各 Agent 当前配置
+xylem setup --agent codex --model auto       # 非交互写入`,
   },
   {
     slug: 'mink',
