@@ -1,0 +1,78 @@
+---
+import zh from '../i18n/zh.json';
+import en from '../i18n/en.json';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const t = lang === 'en' ? en : zh;
+
+const currentPath = Astro.url.pathname;
+const otherLang = lang === 'zh' ? 'en' : 'zh';
+
+// Calculate the same page in the other language
+function getOtherLangUrl(): string {
+  const pathWithoutLang = currentPath.replace(/^\/(zh|en)/, '') || '/';
+  return `/${otherLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+}
+---
+
+<header class="border-b" style="border-color: var(--color-border)">
+  <nav class="container mx-auto px-4 py-4 max-w-5xl flex items-center justify-between">
+    <a href={`/${lang}`} class="text-xl font-bold no-underline" style="color: var(--color-text)">
+      {t['site.title']}
+    </a>
+    <div class="flex items-center gap-6">
+      <a href={`/${lang}`} class="no-underline hover:opacity-80" style="color: var(--color-text)">
+        {t['nav.home']}
+      </a>
+      <a href={`/${lang}/projects`} class="no-underline hover:opacity-80" style="color: var(--color-text)">
+        {t['nav.projects']}
+      </a>
+      <a href={`/${lang}/about`} class="no-underline hover:opacity-80" style="color: var(--color-text)">
+        {t['nav.about']}
+      </a>
+      <a href={getOtherLangUrl()} class="text-sm px-2 py-1 rounded" style="border: 1px solid var(--color-border); color: var(--color-secondary)">
+        {t['lang.switch']}
+      </a>
+      <button
+        id="theme-toggle"
+        class="p-2 rounded cursor-pointer"
+        style="border: 1px solid var(--color-border); background: transparent; color: var(--color-text)"
+        aria-label="Toggle theme"
+      >
+        <svg class="sun-icon hidden dark:block" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon block dark:hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .sun-icon, .moon-icon {
+    display: block;
+  }
+  .hidden {
+    display: none;
+  }
+  :global(.dark) .sun-icon {
+    display: block;
+  }
+  :global(.dark) .moon-icon {
+    display: none;
+  }
+</style>

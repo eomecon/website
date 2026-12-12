@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import en from '../../i18n/en.json';
+
+const t = en;
+---
+
+<Layout title={`${t['about.title']} - ${t['site.title']}`} lang="en">
+  <section class="py-8 max-w-3xl">
+    <h1 class="text-3xl font-bold mb-6">{t['about.title']}</h1>
+    <p class="text-lg mb-6" style="color: var(--color-secondary)">
+      {t['about.intro']}
+    </p>
+    <div class="space-y-4">
+      <p>I focus on building practical developer tools, especially AI-related infrastructure.</p>
+      <p>I believe good tools should be simple and reliable, letting developers focus on what truly matters.</p>
+    </div>
+    <div class="mt-8">
+      <h2 class="text-xl font-semibold mb-4">Contact</h2>
+      <ul class="space-y-2" style="color: var(--color-secondary)">
+        <li>
+          <a href="https://github.com/eomecon" target="_blank" rel="noopener noreferrer">
+            GitHub: @eomecon
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Layout>

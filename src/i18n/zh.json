@@ -1,0 +1,18 @@
+{
+  "site.title": "eomecon",
+  "site.description": "AI 工具开发者",
+  "nav.home": "首页",
+  "nav.projects": "项目",
+  "nav.about": "关于",
+  "home.greeting": "你好，我是",
+  "home.intro": "我构建面向开发者的 AI 工具，让复杂的事情变简单。",
+  "home.viewProject": "查看项目",
+  "home.viewAllProjects": "查看所有项目",
+  "projects.title": "项目",
+  "projects.subtitle": "我构建的开源工具",
+  "about.title": "关于",
+  "about.intro": "我是 eomecon，专注于构建实用的开发者工具。",
+  "theme.light": "浅色",
+  "theme.dark": "深色",
+  "lang.switch": "English"
+}

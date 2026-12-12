@@ -1,0 +1,20 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { projects } from '../../../data/projects';
+import zh from '../../../i18n/zh.json';
+
+const t = zh;
+---
+
+<Layout title={`${t['projects.title']} - ${t['site.title']}`} lang="zh">
+  <section class="py-8">
+    <h1 class="text-3xl font-bold mb-2">{t['projects.title']}</h1>
+    <p class="text-lg mb-8" style="color: var(--color-secondary)">{t['projects.subtitle']}</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {projects.map((project) => (
+        <ProjectCard project={project} lang="zh" />
+      ))}
+    </div>
+  </section>
+</Layout>

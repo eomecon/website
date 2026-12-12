@@ -1,0 +1,18 @@
+{
+  "site.title": "eomecon",
+  "site.description": "AI tool developer",
+  "nav.home": "Home",
+  "nav.projects": "Projects",
+  "nav.about": "About",
+  "home.greeting": "Hi, I'm",
+  "home.intro": "I build AI tools for developers, making complex things simple.",
+  "home.viewProject": "View project",
+  "home.viewAllProjects": "View all projects",
+  "projects.title": "Projects",
+  "projects.subtitle": "Open source tools I've built",
+  "about.title": "About",
+  "about.intro": "I'm eomecon, focused on building practical developer tools.",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+  "lang.switch": "中文"
+}

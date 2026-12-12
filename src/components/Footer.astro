@@ -1,0 +1,17 @@
+---
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t py-6 mt-auto" style="border-color: var(--color-border)">
+  <div class="container mx-auto px-4 max-w-5xl text-center" style="color: var(--color-secondary)">
+    <p>© {year} eomecon. MIT License.</p>
+    <p class="mt-2 text-sm">
+      <a href="https://github.com/eomecon" class="no-underline" style="color: var(--color-secondary)">GitHub</a>
+    </p>
+  </div>
+</footer>
