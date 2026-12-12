@@ -31,6 +31,44 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'silphium',
+    name: 'Silphium',
+    description: {
+      zh: '本机单用户的个人 agent：命令行对话，内容落进 SurrealDB，记忆与上下文都可检索、可回溯',
+      en: 'A single-user personal agent on your machine: chat in the terminal, everything lands in SurrealDB, with searchable, traceable memory and context',
+    },
+    github: 'https://github.com/eomecon/silphium',
+    gitee: 'https://gitee.com/eomecon/silphium',
+    gitcode: 'https://gitcode.com/eomecon/silphium',
+    tags: ['Agent', 'CLI', 'Go', 'SurrealDB'],
+    features: {
+      zh: [
+        '记忆闭环：每轮抽候选，人工确认后入册；常驻条目每轮注入，其余按全文检索召回，每条可回溯到原始 turn',
+        '整理与清理：/mem tidy 把近义候选合并成一条，默认只看不改；stale-suggest 列出长期没用过的',
+        '上下文压缩：按 token 预算压，摘要按固定的八节结构写，切点不落在工具结果上，原文永远留在库里',
+        '失败降级：摘要失败换主模型重试、写兜底摘要、退回按轮数截断，任何一档都不中断对话',
+        '工具调用：模型派发 exec_task，由 heron 执行，派发时确认一次，拒绝理由回灌给模型',
+      ],
+      en: [
+        'Memory loop: each turn extracts candidates, a human confirms adoption; pinned entries join every prompt, the rest are recalled by full-text search, and every entry traces back to its original turn',
+        'Tidy and prune: /mem tidy folds near-duplicate candidates into one (read-only by default); stale-suggest lists entries nobody uses',
+        'Context compaction against a token budget, summaries in a fixed eight-section shape, cut points never inside a tool result, and the original words always kept in the database',
+        'Graceful degradation: retry on the main model, a fallback summary, then turn-count truncation; no rung interrupts the conversation',
+        'Tool calls: the model dispatches exec_task, heron executes it, confirmed once, and a refusal flows back to the model as the reason',
+      ],
+    },
+    install: [
+      'curl -fsSL https://eomecon.com/silphium/install.sh | sh',
+      'curl -fsSL https://eomecon.com/silphium/install.sh | sh -s -- --repo gitee',
+      'curl -fsSL https://eomecon.com/silphium/install.sh | sh -s -- --repo gitcode',
+    ],
+    usage: `make db        # start SurrealDB, data in var/data/silphium.db
+make schema    # apply schema/*.surql by number, idempotent
+make build
+./bin/silphium doctor
+./bin/silphium chat`,
+  },
+  {
     slug: 'xylem',
     name: 'Xylem',
     description: {
