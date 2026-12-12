@@ -8,15 +8,13 @@ const base = import.meta.env.BASE_URL;
 <head>
   <meta charset="UTF-8">
   <title>Redirecting...</title>
-  <script is:inline>
-    // Detect browser language and redirect
+  <script is:inline set:html={`
     const lang = navigator.language || navigator.languages?.[0] || 'zh';
     const targetLocale = lang.startsWith('en') ? 'en' : 'zh';
-    const base = '{base}';
-    window.location.replace(`${base}/${targetLocale}`);
-  </script>
+    window.location.replace('${base}/' + targetLocale);
+  `}></script>
   <noscript>
-    <meta http-equiv="refresh" content="0;url={base}/zh">
+    <meta http-equiv="refresh" content={`0;url=${base}/zh`}>
   </noscript>
 </head>
 <body>
