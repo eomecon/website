@@ -6,6 +6,11 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://eomecon.com',
   output: 'static',
+  redirects: {
+    '/zh/projects/xylem-gateway': '/zh/projects/xylem',
+    '/en/projects/xylem-gateway': '/en/projects/xylem',
+    '/projects/xylem-gateway': '/projects/xylem',
+  },
   i18n: {
     defaultLocale: 'zh',
     locales: ['zh', 'en'],
