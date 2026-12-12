@@ -1,57 +1,184 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import { projects } from '../../data/projects';
 import en from '../../i18n/en.json';
 
 const t = en;
 ---
 
 <Layout title={t['site.title']} lang="en">
-  <section class="py-20 text-center">
-    <h1 class="text-5xl font-bold mb-6">
-      {t['home.greeting']} <span style="color: var(--color-primary)">eomecon</span>
-    </h1>
-    <p class="text-xl max-w-2xl mx-auto mb-10" style="color: var(--color-text-secondary)">
-      {t['home.intro']}
-    </p>
-    <div class="flex gap-4 justify-center">
-      <a
-        href="/en/projects"
-        class="btn-primary inline-block"
-      >
-        {t['home.viewAllProjects']}
-      </a>
+  <section class="hero">
+    <div class="hero-content fade-in">
+      <h1 class="hero-title">
+        {t['home.greeting']} <span class="gradient-text">eomecon</span>
+      </h1>
+      <p class="hero-subtitle">
+        {t['home.intro']}
+      </p>
+      <div class="hero-cta">
+        <a href="/en/projects" class="btn-primary">
+          {t['home.viewAllProjects']}
+        </a>
+      </div>
     </div>
   </section>
 
-  <section class="py-16">
-    <h2 class="text-3xl font-bold mb-10 text-center" style="color: var(--color-text)">
-      {t['nav.projects']}
-    </h2>
-    
-    <div class="selection-guide max-w-3xl mx-auto mb-12">
-      <h3 class="text-xl font-semibold mb-6" style="color: var(--color-text)">Which one to pick</h3>
-      <ul class="space-y-0">
-        <li>
-          <strong style="color: var(--color-text)">Want local chat with persistent memory</strong> → <a href="/en/projects/silphium">Silphium</a>: a personal agent in your terminal, everything lands in SurrealDB, searchable and traceable
-        </li>
-        <li>
-          <strong style="color: var(--color-text)">Want to plug existing tools into any model</strong> → <a href="/en/projects/xylem">Xylem</a>: unified gateway, Claude Code / Codex / OpenCode connect directly with automatic protocol translation
-        </li>
-        <li>
-          <strong style="color: var(--color-text)">Building an agent that needs to talk to databases</strong> → <a href="/en/projects/mink">Mink</a>: database CLI and Go library for agents, with SSH tunneling
-        </li>
-        <li>
-          <strong style="color: var(--color-text)">Want to run coding benchmarks or embed an agent loop</strong> → <a href="/en/projects/heron">Heron</a>: CLI and Go library, with SWE-bench batch runs
-        </li>
-      </ul>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {projects.map((project) => (
-        <ProjectCard project={project} lang="en" />
-      ))}
+  <section class="features">
+    <div class="feature-grid">
+      <div class="feature-card slide-up">
+        <div class="feature-icon">⚡</div>
+        <h3>Zero Dependencies</h3>
+        <p>Single binary, no Python/Docker required, minimal memory footprint</p>
+      </div>
+      <div class="feature-card slide-up delay-1">
+        <div class="feature-icon">🔧</div>
+        <h3>Go Ecosystem</h3>
+        <p>Built with Go for type safety, performance, and easy deployment</p>
+      </div>
+      <div class="feature-card slide-up delay-2">
+        <div class="feature-icon">🎯</div>
+        <h3>Developer First</h3>
+        <p>CLI native, API friendly, embeddable or standalone</p>
+      </div>
     </div>
   </section>
 </Layout>
+
+<style>
+  .hero {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 1rem;
+  }
+
+  .hero-content {
+    max-width: 800px;
+  }
+
+  .hero-title {
+    font-size: 4rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #5e6ad2 0%, #7170ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .features {
+    padding: 4rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .feature-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 24px rgba(94, 106, 210, 0.1);
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .feature-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+  }
+
+  .feature-card p {
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  /* Animations */
+  .fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  .slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+
+  .delay-1 {
+    animation-delay: 0.2s;
+    animation-fill-mode: both;
+  }
+
+  .delay-2 {
+    animation-delay: 0.4s;
+    animation-fill-mode: both;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.25rem;
+    }
+    
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
