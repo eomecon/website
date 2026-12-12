@@ -4,7 +4,7 @@
   "nav.home": "Home",
   "nav.projects": "Projects",
   "nav.about": "About",
-  "home.greeting": "Hi, I'm",
+  "home.greeting": "Hello World",
   "home.intro": "I build AI tools for developers, making complex things simple.",
   "home.viewProject": "View project",
   "home.viewAllProjects": "View all projects",

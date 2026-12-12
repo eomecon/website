@@ -4,7 +4,7 @@
   "nav.home": "首页",
   "nav.projects": "项目",
   "nav.about": "关于",
-  "home.greeting": "你好，我是",
+  "home.greeting": "Hello World",
   "home.intro": "我构建面向开发者的 AI 工具，让复杂的事情变简单。",
   "home.viewProject": "查看项目",
   "home.viewAllProjects": "查看所有项目",
