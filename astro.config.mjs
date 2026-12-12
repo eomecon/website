@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://eomecon.pages.dev',
+  site: 'https://eomecon.com',
   output: 'static',
   i18n: {
     defaultLocale: 'zh',
