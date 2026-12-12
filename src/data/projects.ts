@@ -153,4 +153,41 @@ xylem setup --agent codex --model auto       # 非交互写入`,
 mink datasource test --name app
 mink sql execute --datasource app --command "select id, email from users limit 5"`,
   },
+  {
+    slug: 'heron',
+    name: 'Heron',
+    description: {
+      zh: '模型每轮发一条 bash 命令的编码 agent：CLI 与 Go 库双入口，附 SWE-bench 批量跑分',
+      en: 'A coding agent where the model sends one bash command per turn: CLI and Go library, with SWE-bench batch runs',
+    },
+    github: 'https://github.com/eomecon/heron',
+    gitee: 'https://gitee.com/eomecon/heron',
+    gitcode: 'https://gitcode.com/eomecon/heron',
+    tags: ['Agent', 'Coding Agent', 'SWE-bench', 'Go'],
+    features: {
+      zh: [
+        '一个 bash 工具、一个循环：模型每轮发一条命令，执行后的输出原样回灌，直到提交或触限',
+        '三种动作协议（toolcall / text / responses）与两种传输，共用同一套限额、观察截断和轨迹格式',
+        '轨迹按 mini-swe-agent-1.1 落盘，上游 inspector 可直接打开',
+        '可作 Go 库：heron.Run 一次调用跑完整个循环，实现 Client 接口即可接管模型调用',
+        'SWE-bench 批量跑分：一实例一 docker 容器，preds.json 累加写、可断点续跑',
+        '三档限额：步数、花费（USD）、墙钟时间；confirm 模式逐条命令确认',
+      ],
+      en: [
+        'One bash tool, one loop: the model sends a command per turn and gets the raw output back until it submits or hits a limit',
+        'Three action protocols (toolcall / text / responses) and two transports, sharing one set of limits, observation truncation and trajectory format',
+        'Trajectories land in mini-swe-agent-1.1, openable by the upstream inspector',
+        'Also a Go library: heron.Run wraps the whole loop, and implementing the Client interface takes over model calls',
+        'SWE-bench batch runs: one docker container per instance, preds.json appended so interrupted runs resume',
+        'Three limits (steps, spend in USD, wall clock); confirm mode approves command by command',
+      ],
+    },
+    install: [
+      'go install github.com/eomecon/heron/cmd/heron@latest',
+      'go get github.com/eomecon/heron',
+    ],
+    usage: `export DEEPSEEK_API_KEY=...
+heron -c config/mini.yaml "修复 pkg/parser 里失败的测试"
+heron bench -c config/swebench.yaml -subset lite -slice 0:5 -env docker -w 2 -out runs/lite`,
+  },
 ];
