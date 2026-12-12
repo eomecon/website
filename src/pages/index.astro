@@ -1,3 +1,23 @@
 ---
-return Astro.redirect('/zh');
+// For static sites, use client-side language detection
 ---
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <script is:inline>
+    // Detect browser language and redirect
+    const lang = navigator.language || navigator.languages?.[0] || 'zh';
+    const targetLocale = lang.startsWith('en') ? 'en' : 'zh';
+    window.location.replace(`/${targetLocale}`);
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=/zh">
+  </noscript>
+</head>
+<body>
+  <p>Redirecting...</p>
+</body>
+</html>
