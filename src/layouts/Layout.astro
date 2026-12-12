@@ -32,7 +32,7 @@ const { title, lang = 'zh' } = Astro.props;
     <main class="flex-1 container mx-auto px-4 py-8 max-w-5xl">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer />
     <script is:inline>
       // Theme toggle handler
       document.addEventListener('DOMContentLoaded', () => {

@@ -8,6 +8,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = lang === 'en' ? en : zh;
+const base = import.meta.env.BASE_URL;
 
 const currentPath = Astro.url.pathname;
 const otherLang = lang === 'zh' ? 'en' : 'zh';
@@ -15,23 +16,23 @@ const otherLang = lang === 'zh' ? 'en' : 'zh';
 // Calculate the same page in the other language
 function getOtherLangUrl(): string {
   const pathWithoutLang = currentPath.replace(/^\/(zh|en)/, '') || '/';
-  return `/${otherLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+  return `${base}/${otherLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
 }
 ---
 
 <header class="border-b" style="border-color: var(--color-border)">
   <nav class="container mx-auto px-4 py-4 max-w-5xl flex items-center justify-between">
-    <a href={`/${lang}`} class="text-xl font-bold no-underline" style="color: var(--color-text)">
+    <a href={`${base}/${lang}`} class="text-xl font-bold no-underline" style="color: var(--color-text)">
       {t['site.title']}
     </a>
     <div class="flex items-center gap-6">
-      <a href={`/${lang}`} class="no-underline hover:opacity-80" style="color: var(--color-text)">
+      <a href={`${base}/${lang}`} class="no-underline hover:opacity-80" style="color: var(--color-text)">
         {t['nav.home']}
       </a>
-      <a href={`/${lang}/projects`} class="no-underline hover:opacity-80" style="color: var(--color-text)">
+      <a href={`${base}/${lang}/projects`} class="no-underline hover:opacity-80" style="color: var(--color-text)">
         {t['nav.projects']}
       </a>
-      <a href={`/${lang}/about`} class="no-underline hover:opacity-80" style="color: var(--color-text)">
+      <a href={`${base}/${lang}/about`} class="no-underline hover:opacity-80" style="color: var(--color-text)">
         {t['nav.about']}
       </a>
       <a href={getOtherLangUrl()} class="text-sm px-2 py-1 rounded" style="border: 1px solid var(--color-border); color: var(--color-secondary)">
