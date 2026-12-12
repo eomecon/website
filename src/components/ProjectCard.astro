@@ -7,11 +7,10 @@ interface Props {
 }
 
 const { project, lang } = Astro.props;
-const base = import.meta.env.BASE_URL;
 ---
 
 <a
-  href={`${base}/${lang}/projects/${project.slug}`}
+  href={`/${lang}/projects/${project.slug}`}
   class="block p-6 rounded-lg no-underline transition-transform hover:scale-[1.02]"
   style="background: var(--color-card); border: 1px solid var(--color-border)"
 >

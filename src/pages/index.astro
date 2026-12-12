@@ -1,6 +1,5 @@
 ---
 // For static sites, use client-side language detection
-const base = import.meta.env.BASE_URL;
 ---
 
 <!DOCTYPE html>
@@ -8,13 +7,13 @@ const base = import.meta.env.BASE_URL;
 <head>
   <meta charset="UTF-8">
   <title>Redirecting...</title>
-  <script is:inline set:html={`
+  <script is:inline>
     const lang = navigator.language || navigator.languages?.[0] || 'zh';
     const targetLocale = lang.startsWith('en') ? 'en' : 'zh';
-    window.location.replace('${base}/' + targetLocale);
-  `}></script>
+    window.location.replace('/' + targetLocale);
+  </script>
   <noscript>
-    <meta http-equiv="refresh" content={`0;url=${base}/zh`}>
+    <meta http-equiv="refresh" content="0;url=/zh">
   </noscript>
 </head>
 <body>

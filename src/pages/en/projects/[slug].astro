@@ -12,12 +12,11 @@ export function getStaticPaths() {
 
 const { project } = Astro.props;
 const t = en;
-const base = import.meta.env.BASE_URL;
 ---
 
 <Layout title={`${project.name} - ${t['site.title']}`} lang="en">
   <article class="py-8">
-    <a href={`${base}/en/projects`} class="text-sm mb-4 inline-block" style="color: var(--color-secondary)">
+    <a href="/en/projects" class="text-sm mb-4 inline-block" style="color: var(--color-secondary)">
       ← {t['nav.projects']}
     </a>
     <h1 class="text-4xl font-bold mb-4">{project.name}</h1>
