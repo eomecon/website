@@ -30,6 +30,15 @@ const t = en;
     <h2 class="text-2xl font-bold mb-8 text-center" style="color: var(--color-text)">
       {t['nav.projects']}
     </h2>
+    <div class="max-w-3xl mx-auto mb-8 p-6 rounded-lg" style="background: var(--color-card); border: 1px solid var(--color-border)">
+      <h3 class="text-lg font-semibold mb-4" style="color: var(--color-text)">Which one to pick</h3>
+      <ul class="space-y-3 text-sm" style="color: var(--color-secondary)">
+        <li><strong style="color: var(--color-text)">Want local chat with persistent memory</strong> → <a href="/en/projects/silphium" style="color: var(--color-primary)">Silphium</a>: a personal agent in your terminal, everything lands in SurrealDB, searchable and traceable</li>
+        <li><strong style="color: var(--color-text)">Want to plug existing tools into any model</strong> → <a href="/en/projects/xylem" style="color: var(--color-primary)">Xylem</a>: unified gateway, Claude Code / Codex / OpenCode connect directly with automatic protocol translation</li>
+        <li><strong style="color: var(--color-text)">Building an agent that needs to talk to databases</strong> → <a href="/en/projects/mink" style="color: var(--color-primary)">Mink</a>: database CLI and Go library for agents, with SSH tunneling</li>
+        <li><strong style="color: var(--color-text)">Want to run coding benchmarks or embed an agent loop</strong> → <a href="/en/projects/heron" style="color: var(--color-primary)">Heron</a>: CLI and Go library, with SWE-bench batch runs</li>
+      </ul>
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {projects.map((project) => (
         <ProjectCard project={project} lang="en" />
