@@ -17,6 +17,8 @@ export interface Project {
   github: string;
   gitee?: string;
   gitcode?: string;
+  /** 有独立文档站的项目，详情页会多一个「文档」入口 */
+  docs?: string;
   tags: string[];
   // Detail sections. Only projects with content get them; the card grid and
   // the detail page read the same record.
@@ -82,6 +84,7 @@ make build
     github: 'https://github.com/eomecon/xylem',
     gitee: 'https://gitee.com/eomecon/xylem',
     gitcode: 'https://gitcode.com/eomecon/xylem',
+    docs: '/docs/xylem',
     tags: ['AI', 'Gateway', 'Router', 'Protocol', 'Go'],
     features: {
       zh: [

@@ -3,6 +3,7 @@
   "site.description": "AI tool developer",
   "nav.home": "Home",
   "nav.projects": "Projects",
+  "nav.docs": "Docs",
   "nav.blog": "Blog",
   "nav.about": "About",
   "home.greeting": "Hello World",
