@@ -90,13 +90,19 @@ const features = project.features ? (isEn ? project.features.en : project.featur
     {project.features && (
       <section class="mt-12">
         <h2 class="text-2xl font-bold mb-4">{t['projects.features']}</h2>
-        <ul class="space-y-3">
-          {features.map((feature: string) => (
-            <li class="flex gap-3">
-              <span style="color: var(--color-text-muted)">—</span>
-              <span>{feature}</span>
-            </li>
-          ))}
+        <ul class="space-y-4">
+          {features.filter((_: string, i: number) => i % 2 === 0).map((title: string, i: number) => {
+            const desc = features[i * 2 + 1];
+            return (
+              <li class="flex gap-3">
+                <span style="color: var(--color-text-muted)">—</span>
+                <div>
+                  <span class="font-semibold">{title}</span>
+                  {desc && <span class="block text-sm" style="color: var(--color-text-muted)">{desc}</span>}
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </section>
     )}
