@@ -160,18 +160,38 @@ const hant = lang === 'zh-HK' || lang === 'zh-TW';
     margin: 1.5rem 0 0.5rem;
   }
   .doc-body :global(pre) {
-    overflow-x: auto;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1rem;
     margin-bottom: 1rem;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+  /* 行内 code 的底色/边框不要带进代码块，否则整块看起来像一个个小标签 */
+  .doc-body :global(pre code) {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.85rem;
   }
   .doc-body :global(table) {
-    width: 100%;
+    display: block;
+    overflow-x: auto;
+    width: max-content;
+    min-width: 100%;
+    max-width: 100%;
     margin-bottom: 1rem;
     border-collapse: collapse;
   }
   .doc-body :global(th),
   .doc-body :global(td) {
     text-align: left;
-    padding: 0.4rem 0.6rem;
+    padding: 0.45rem 0.75rem;
     border-bottom: 1px solid var(--color-border);
+  }
+  .doc-body :global(th) {
+    font-weight: 600;
+    color: var(--color-text-secondary);
   }
 </style>
