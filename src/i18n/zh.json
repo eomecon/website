@@ -40,5 +40,11 @@
   "footer.source": "源码",
   "footer.site": "本站",
   "footer.built": "以 Go 与静态页面构建",
-  "lang.switch": "English"
+  "lang.switch": "English",
+  "docs.title": "文档",
+  "docs.subtitle": "xylem 的使用、设计与开发文档",
+  "docs.guide": "使用指南",
+  "docs.design": "设计",
+  "docs.dev": "开发",
+  "docs.fallback": "本页暂无当前语言的译文，下面显示简体中文原文。"
 }
