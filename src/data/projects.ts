@@ -180,6 +180,7 @@ mink sql execute --datasource app --command "select id, email from users limit 5
     github: 'https://github.com/eomecon/heron',
     gitee: 'https://gitee.com/eomecon/heron',
     gitcode: 'https://gitcode.com/eomecon/heron',
+    docs: '/docs/heron',
     tags: ['Agent', 'Coding Agent', 'SWE-bench', 'Go'],
     features: {
       zh: [
