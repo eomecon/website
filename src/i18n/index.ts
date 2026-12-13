@@ -124,11 +124,28 @@ function localizeDeep<T>(value: T, lang: Locale): T {
 
 export type Dict = typeof zh;
 
+/**
+ * Per-locale fixes for keys the converter gets wrong, merged after conversion.
+ * Keep it to keys opencc and the vocab lists above cannot produce on their own.
+ */
+const DICT_OVERRIDES: Partial<Record<Locale, Partial<Record<keyof Dict, string>>>> = {
+  // opencc's hk dictionary leaves 博客 untouched; Hong Kong usage is 網誌
+  'zh-HK': {
+    'nav.blog': '網誌',
+    'blog.title': '網誌',
+  },
+};
+
 /** 取某个语言的文案表：zh 手写，繁体由 zh 转换，en 独立 */
 export function dict(lang: Locale): Dict {
   if (lang === 'en') return en as Dict;
   if (lang === 'zh') return zh;
-  return localizeDeep(zh, lang);
+  return { ...localizeDeep(zh, lang), ...DICT_OVERRIDES[lang] };
+}
+
+/** Format a frontmatter date in the given locale; UTC keeps the date from shifting by timezone */
+export function formatDate(date: Date, lang: Locale): string {
+  return new Intl.DateTimeFormat(HTML_LANG[lang], { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
 }
 
 export function isLocale(value: string | undefined): value is Locale {

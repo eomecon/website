@@ -1,0 +1,96 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import { dict, formatDate, LOCALES, type Locale } from '../../../i18n';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return LOCALES.flatMap((lang) =>
+    posts
+      .filter((post) => post.data.lang === lang)
+      .map((post) => ({
+        params: { lang, slug: post.id },
+        props: { post },
+      })),
+  );
+}
+
+const lang = Astro.params.lang as Locale;
+const t = dict(lang);
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={`${post.data.title} - ${t['site.title']}`} lang={lang}>
+  <article class="py-8 max-w-3xl">
+    <a href={`/${lang}/blog`} class="text-sm mb-4 inline-block" style="color: var(--color-text-muted)">
+      ← {t['nav.blog']}
+    </a>
+    <h1 class="text-4xl font-bold mb-4">{post.data.title}</h1>
+    <p class="text-xl mb-8" style="color: var(--color-text-secondary)">
+      {post.data.description}
+    </p>
+
+    <p class="text-sm mb-8" style="color: var(--color-text-muted)">
+      <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
+      {post.data.updatedDate && (
+        <span>
+          {' · '}
+          {t['blog.updated']}
+          <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate, lang)}</time>
+        </span>
+      )}
+    </p>
+
+    <div class="blog-body">
+      <Content />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  /* Spacing only; type scale, links and code blocks come from global.css */
+  .blog-body :global(p) {
+    margin-bottom: 1rem;
+  }
+
+  .blog-body :global(ul),
+  .blog-body :global(ol) {
+    margin: 0 0 1rem 1.25rem;
+  }
+
+  .blog-body :global(ul) {
+    list-style: disc;
+  }
+
+  .blog-body :global(ol) {
+    list-style: decimal;
+  }
+
+  .blog-body :global(h2) {
+    margin: 2rem 0 0.75rem;
+  }
+
+  .blog-body :global(h3) {
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .blog-body :global(pre) {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+  }
+
+  .blog-body :global(pre code) {
+    background: none;
+    border: none;
+    padding: 0;
+  }
+</style>

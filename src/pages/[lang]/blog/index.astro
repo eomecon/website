@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import { dict, formatDate, LOCALES, type Locale } from '../../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const t = dict(lang);
+const posts = (await getCollection('blog', ({ data }) => data.lang === lang && !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<Layout title={`${t['blog.title']} - ${t['site.title']}`} lang={lang}>
+  <section class="py-8 max-w-3xl">
+    <h1 class="text-3xl font-bold mb-6">{t['blog.title']}</h1>
+    <p class="text-lg mb-6" style="color: var(--color-text-secondary)">
+      {t['blog.subtitle']}
+    </p>
+
+    {posts.length === 0 ? (
+      <p style="color: var(--color-text-muted)">{t['blog.empty']}</p>
+    ) : (
+      <ul class="space-y-6">
+        {posts.map((post) => (
+          <li>
+            <a href={`/${lang}/blog/${post.id}`} class="text-lg font-medium">{post.data.title}</a>
+            <p class="text-sm mt-1" style="color: var(--color-text-muted)">
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
+            </p>
+            <p class="mt-1" style="color: var(--color-text-secondary)">{post.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Layout>
