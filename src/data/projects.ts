@@ -42,6 +42,7 @@ export const projects: Project[] = [
     github: 'https://github.com/eomecon/silphium',
     gitee: 'https://gitee.com/eomecon/silphium',
     gitcode: 'https://gitcode.com/eomecon/silphium',
+    docs: '/docs/silphium',
     tags: ['Agent', 'CLI', 'Go', 'SurrealDB'],
     features: {
       zh: [

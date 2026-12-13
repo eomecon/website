@@ -1,0 +1,67 @@
+---
+// SPDX-License-Identifier: MIT
+// AI-Generated: true
+import { getCollection } from 'astro:content';
+import Layout from '../../../../layouts/Layout.astro';
+import { projects } from '../../../../data/projects';
+import { localizedProject, pick } from '../../../../data/localize';
+import { dict, LOCALES, type Locale } from '../../../../i18n';
+import { projectOf } from '../../../../data/docs';
+
+export async function getStaticPaths() {
+  const all = await getCollection('docs');
+  const names = [...new Set(all.map((doc) => projectOf(doc.id)))];
+  return names.flatMap((project) => LOCALES.map((lang) => ({ params: { lang, project } })));
+}
+
+const lang = Astro.params.lang as Locale;
+const project = Astro.params.project as string;
+const t = dict(lang);
+
+// 侧栏与索引只列本项目的文档；繁体与英文按回退规则展示（见 [...slug].astro）
+const docs = (await getCollection('docs', ({ id }) => projectOf(id) === project))
+  .filter((doc) => doc.data.lang === 'zh')
+  .sort((a, b) => a.data.order - b.data.order);
+
+const meta = projects.find((p) => p.slug === project);
+const name = meta ? meta.name : project.charAt(0).toUpperCase() + project.slice(1);
+const description = meta ? pick(localizedProject(meta, lang).description, lang) : '';
+
+const SECTIONS = [
+  { key: 'guide', title: t['docs.guide'] },
+  { key: 'design', title: t['docs.design'] },
+  { key: 'dev', title: t['docs.dev'] },
+] as const;
+
+const href = (page: string) => `/${lang}/docs/${project}/${page}`;
+---
+
+<Layout title={`${name} ${t['docs.title']} - ${t['site.title']}`} lang={lang}>
+  <section class="py-8 max-w-3xl">
+    <a href={`/${lang}/docs`} class="text-sm mb-4 inline-block" style="color: var(--color-text-muted)">
+      ← {t['docs.title']}
+    </a>
+    <h1 class="text-3xl font-bold mb-4">{name} {t['docs.title']}</h1>
+    {description && (
+      <p class="text-lg mb-8" style="color: var(--color-text-secondary)">{description}</p>
+    )}
+
+    {SECTIONS.map((section) => {
+      const items = docs.filter((doc) => doc.data.section === section.key);
+      if (items.length === 0) return null;
+      return (
+        <div class="mb-10">
+          <h2 class="text-xl font-semibold mb-3">{section.title}</h2>
+          <ul class="space-y-3">
+            {items.map((doc) => (
+              <li>
+                <a href={href(doc.data.page)} class="font-medium">{doc.data.title}</a>
+                <p class="text-sm mt-1" style="color: var(--color-text-muted)">{doc.data.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+  </section>
+</Layout>

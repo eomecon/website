@@ -4,6 +4,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import { dict, localizeText, LOCALES, type Locale } from '../../../i18n';
+import { projectOf } from '../../../data/docs';
 
 interface NavItem {
   page: string;
@@ -18,34 +19,40 @@ interface Props {
   fallback: boolean;
   /** 侧栏与上一篇/下一篇：每项已经按当前语言选好标题 */
   siblings: NavItem[];
+  /** 条目 id 的第一个目录段：/docs/<project>/<page> 里的 project */
+  project: string;
 }
 
 export async function getStaticPaths() {
   const all = await getCollection('docs');
-  // 同一篇文档的各语言版本共用一个 page（frontmatter 字段），文件名带语言后缀
+  // 同一篇文档的各语言版本共用一个 page（frontmatter 字段），文件名带语言后缀；
+  // 不同项目可能有同名 page，所以按 项目/page 分组
   const groups = new Map<string, CollectionEntry<'docs'>[]>();
   for (const doc of all) {
-    const list = groups.get(doc.data.page) ?? [];
+    const key = `${projectOf(doc.id)}/${doc.data.page}`;
+    const list = groups.get(key) ?? [];
     list.push(doc);
-    groups.set(doc.data.page, list);
+    groups.set(key, list);
   }
 
-  /** 侧栏：每篇取当前语言的版本，没有译文就退回简体标题 */
-  const nav = (lang: Locale): NavItem[] =>
-    [...groups.values()]
-      .map((versions) => versions.find((v) => v.data.lang === lang) ?? versions.find((v) => v.data.lang === 'zh') ?? versions[0])
+  /** 侧栏：同一项目内，每篇取当前语言的版本，没有译文就退回简体标题 */
+  const nav = (project: string, lang: Locale): NavItem[] =>
+    [...groups.entries()]
+      .filter(([key]) => key.startsWith(`${project}/`))
+      .map(([, versions]) => versions.find((v) => v.data.lang === lang) ?? versions.find((v) => v.data.lang === 'zh') ?? versions[0])
       .sort((a, b) => a.data.order - b.data.order)
       .map((v) => ({ page: v.data.page, section: v.data.section, order: v.data.order, title: v.data.title }));
 
   const paths = [];
-  for (const [slug, versions] of groups) {
+  for (const [key, versions] of groups) {
+    const project = key.split('/')[0];
     const zh = versions.find((v) => v.data.lang === 'zh') ?? versions[0];
     for (const lang of LOCALES) {
       const sameLang = versions.find((v) => v.data.lang === lang);
       paths.push({
-        // URL 保持 /{lang}/docs/xylem/<page>：xylem 是项目段，后面才是页面名
-        params: { lang, slug: `xylem/${slug}` },
-        props: { doc: sameLang ?? zh, fallback: !sameLang, siblings: nav(lang) },
+        // URL 是 /{lang}/docs/<project>/<page>：第一个段是项目，后面才是页面名
+        params: { lang, slug: key },
+        props: { doc: sameLang ?? zh, fallback: !sameLang, siblings: nav(project, lang), project },
       });
     }
   }
@@ -54,7 +61,7 @@ export async function getStaticPaths() {
 
 const lang = Astro.params.lang as Locale;
 const t = dict(lang);
-const { doc, fallback, siblings } = Astro.props;
+const { doc, fallback, siblings, project } = Astro.props;
 const { Content } = await render(doc);
 
 const index = siblings.findIndex((d) => d.page === doc.data.page);
@@ -74,7 +81,7 @@ const hant = lang === 'zh-HK' || lang === 'zh-TW';
 <Layout title={`${localizeText(doc.data.title, lang)} - ${t['site.title']}`} lang={lang}>
   <div class="py-8 flex flex-col lg:flex-row gap-10">
     <aside class="lg:w-56 shrink-0 lg:order-2 text-sm">
-      <a href={`/${lang}/docs`} class="inline-block mb-4" style="color: var(--color-text-muted)">
+      <a href={`/${lang}/docs/${project}`} class="inline-block mb-4" style="color: var(--color-text-muted)">
         ← {t['docs.title']}
       </a>
       {SECTIONS.map((section) => {
@@ -87,7 +94,7 @@ const hant = lang === 'zh-HK' || lang === 'zh-TW';
               {items.map((item) => (
                 <li>
                   <a
-                    href={`/${lang}/docs/xylem/${item.page}`}
+                    href={`/${lang}/docs/${project}/${item.page}`}
                     style={item.page === doc.data.page ? 'color: var(--color-text)' : 'color: var(--color-text-muted)'}
                   >
                     {localizeText(item.title, lang)}
@@ -113,11 +120,11 @@ const hant = lang === 'zh-HK' || lang === 'zh-TW';
 
       <nav class="mt-12 pt-6 flex justify-between text-sm" style="border-top: 1px solid var(--color-border)">
         {prev ? (
-          <a href={`/${lang}/docs/xylem/${prev.page}`}>← {localizeText(prev.title, lang)}</a>
+          <a href={`/${lang}/docs/${project}/${prev.page}`}>← {localizeText(prev.title, lang)}</a>
         ) : (
           <span />
         )}
-        {next && <a href={`/${lang}/docs/xylem/${next.page}`}>{localizeText(next.title, lang)} →</a>}
+        {next && <a href={`/${lang}/docs/${project}/${next.page}`}>{localizeText(next.title, lang)} →</a>}
       </nav>
     </article>
   </div>

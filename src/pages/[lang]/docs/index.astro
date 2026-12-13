@@ -3,7 +3,10 @@
 // AI-Generated: true
 import { getCollection } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
+import { projects } from '../../../data/projects';
+import { localizedProject, pick } from '../../../data/localize';
 import { dict, LOCALES, type Locale } from '../../../i18n';
+import { projectOf } from '../../../data/docs';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -12,18 +15,23 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Locale;
 const t = dict(lang);
 
-// 只有简体正文；繁体与英文由同一份内容按回退规则展示（见 [slug].astro）
-const docs = (await getCollection('docs', ({ data }) => data.lang === 'zh')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+// 有文档的项目，以及每个项目的篇数（按简体计，语言版本不重复计数）
+const all = await getCollection('docs', ({ data }) => data.lang === 'zh');
+const counts = new Map<string, number>();
+for (const doc of all) {
+  const project = projectOf(doc.id);
+  counts.set(project, (counts.get(project) ?? 0) + 1);
+}
 
-const SECTIONS = [
-  { key: 'guide', title: t['docs.guide'] },
-  { key: 'design', title: t['docs.design'] },
-  { key: 'dev', title: t['docs.dev'] },
-] as const;
-
-const href = (name: string) => `/${lang}/docs/xylem/${name}`;
+const items = [...counts.entries()].map(([slug, count]) => {
+  const meta = projects.find((p) => p.slug === slug);
+  return {
+    slug,
+    count,
+    name: meta ? meta.name : slug.charAt(0).toUpperCase() + slug.slice(1),
+    description: meta ? pick(localizedProject(meta, lang).description, lang) : '',
+  };
+});
 ---
 
 <Layout title={`${t['docs.title']} - ${t['site.title']}`} lang={lang}>
@@ -31,22 +39,16 @@ const href = (name: string) => `/${lang}/docs/xylem/${name}`;
     <h1 class="text-3xl font-bold mb-4">{t['docs.title']}</h1>
     <p class="text-lg mb-8" style="color: var(--color-text-secondary)">{t['docs.subtitle']}</p>
 
-    {SECTIONS.map((section) => {
-      const items = docs.filter((doc) => doc.data.section === section.key);
-      if (items.length === 0) return null;
-      return (
-        <div class="mb-10">
-          <h2 class="text-xl font-semibold mb-3">{section.title}</h2>
-          <ul class="space-y-3">
-            {items.map((doc) => (
-              <li>
-                <a href={href(doc.data.page)} class="font-medium">{doc.data.title}</a>
-                <p class="text-sm mt-1" style="color: var(--color-text-muted)">{doc.data.description}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      );
-    })}
+    <ul class="space-y-6">
+      {items.map((item) => (
+        <li>
+          <a href={`/${lang}/docs/${item.slug}`} class="text-xl font-semibold">{item.name}</a>
+          <span class="text-sm ml-2" style="color: var(--color-text-muted)">{item.count}</span>
+          {item.description && (
+            <p class="text-sm mt-1" style="color: var(--color-text-muted)">{item.description}</p>
+          )}
+        </li>
+      ))}
+    </ul>
   </section>
 </Layout>
