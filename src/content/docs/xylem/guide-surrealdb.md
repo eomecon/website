@@ -1,6 +1,7 @@
 ---
 title: "SurrealDB 集成：启动指南"
 description: "网关的运行时状态（请求日志、模型冷却、执行轨迹、修复知识）会投影到 SurrealDB，获得结构化查询、 聚合和实时订阅。默认开启（storage.surrealdb.enable: true）：连不上数据库时启动打一条警告、 自动降级回文件账本（stats.jsonl / trajectory.jsonl），网关照常"
+slug: guide-surrealdb
 section: guide
 order: 3
 lang: zh
@@ -12,7 +13,7 @@ lang: zh
 自动降级回文件账本（`stats.jsonl` / `trajectory.jsonl`），网关照常服务；只有**显式写了**
 `"enable": true` 而认证失败时才在启动时报错退出（默认开启时认证失败也降级，只打警告）。
 显式写 `false` 则完全不连数据库，只用文件账本。设计取舍见
-[docs/design/surrealdb-integration-design.md](../design/surrealdb-integration-design.md)。
+[docs/design/surrealdb-integration-design.md](https://github.com/eomecon/xylem/blob/main/docs/design/surrealdb-integration-design.md)。
 
 两种启动方式，同一份代码：
 

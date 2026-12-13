@@ -1,6 +1,7 @@
 ---
 title: "配置"
 description: "配置文件默认在 ~/.xylem/config.json（保存时统一两空格缩进）："
+slug: guide-configuration
 section: guide
 order: 1
 lang: zh
@@ -181,7 +182,7 @@ trajectory WAL（所以只要 `trajectory` 开着、本机有历史，注入仍�
 
 `storage.surrealdb` 决定运行时状态（请求历史、执行轨迹、修复知识）是否投影到 SurrealDB 以获得结构化查询。
 **默认开启**；显式写 `false` 才关，关掉后只用本地文件账本（`stats.jsonl` / `trajectory.jsonl`）。
-起库与接线的完整步骤见 [SurrealDB 集成](surrealdb.md)。
+起库与接线的完整步骤见 [SurrealDB 集成](https://eomecon.com/zh/docs/xylem/guide-surrealdb)。
 
 | 字段 | 说明 |
 |---|---|

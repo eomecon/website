@@ -1,6 +1,7 @@
 ---
 title: "CLI"
 description: "单二进制 xylem：无参数打印帮助，子命令负责网关与 Agent 配置。"
+slug: guide-cli
 section: guide
 order: 2
 lang: zh

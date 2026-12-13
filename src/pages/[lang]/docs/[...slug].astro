@@ -11,22 +11,31 @@ interface Props {
 }
 
 export async function getStaticPaths() {
-  const docs = await getCollection('docs');
-  return LOCALES.flatMap((lang) =>
-    docs.map((doc) => {
-      // 一份简体正文服务四种语言：zh 直接命中；en/zh-HK/zh-TW 还没有译文时回退到简体，
-      // 页面上明确写出回退，读者不会以为自己在读母语原文。
-      const sameLang = docs.find((d) => d.id === doc.id && d.data.lang === lang);
-      return {
-        params: { lang, slug: doc.id },
-        props: {
-          doc: sameLang ?? doc,
-          fallback: !sameLang,
-          siblings: docs.filter((d) => d.data.lang === doc.data.lang).sort((a, b) => a.data.order - b.data.order),
-        },
-      };
-    }),
-  );
+  const all = await getCollection('docs');
+  // 同一篇文档的各语言版本共用一个 slug（frontmatter 里的 slug，文件名带语言后缀）
+  const groups = new Map<string, CollectionEntry<'docs'>[]>();
+  for (const doc of all) {
+    const list = groups.get(doc.data.slug) ?? [];
+    list.push(doc);
+    groups.set(doc.data.slug, list);
+  }
+
+  const zhOnly = [...groups.values()]
+    .map((versions) => versions.find((v) => v.data.lang === 'zh') ?? versions[0])
+    .sort((a, b) => a.data.order - b.data.order);
+
+  const paths = [];
+  for (const [slug, versions] of groups) {
+    const zh = versions.find((v) => v.data.lang === 'zh') ?? versions[0];
+    for (const lang of LOCALES) {
+      const sameLang = versions.find((v) => v.data.lang === lang);
+      paths.push({
+        params: { lang, slug },
+        props: { doc: sameLang ?? zh, fallback: !sameLang, siblings: zhOnly },
+      });
+    }
+  }
+  return paths;
 }
 
 const lang = Astro.params.lang as Locale;
@@ -34,7 +43,7 @@ const t = dict(lang);
 const { doc, fallback, siblings } = Astro.props;
 const { Content } = await render(doc);
 
-const index = siblings.findIndex((d) => d.id === doc.id);
+const index = siblings.findIndex((d) => d.data.slug === doc.data.slug);
 const prev = index > 0 ? siblings[index - 1] : undefined;
 const next = index >= 0 && index < siblings.length - 1 ? siblings[index + 1] : undefined;
 
@@ -64,8 +73,8 @@ const hant = lang === 'zh-HK' || lang === 'zh-TW';
               {items.map((item) => (
                 <li>
                   <a
-                    href={`/${lang}/docs/${item.id}`}
-                    style={item.id === doc.id ? 'color: var(--color-text)' : 'color: var(--color-text-muted)'}
+                    href={`/${lang}/docs/xylem/${item.data.slug}`}
+                    style={item.data.slug === doc.data.slug ? 'color: var(--color-text)' : 'color: var(--color-text-muted)'}
                   >
                     {localizeText(item.data.title, lang)}
                   </a>
@@ -90,11 +99,11 @@ const hant = lang === 'zh-HK' || lang === 'zh-TW';
 
       <nav class="mt-12 pt-6 flex justify-between text-sm" style="border-top: 1px solid var(--color-border)">
         {prev ? (
-          <a href={`/${lang}/docs/${prev.id}`}>← {localizeText(prev.data.title, lang)}</a>
+          <a href={`/${lang}/docs/xylem/${prev.data.slug}`}>← {localizeText(prev.data.title, lang)}</a>
         ) : (
           <span />
         )}
-        {next && <a href={`/${lang}/docs/${next.id}`}>{localizeText(next.data.title, lang)} →</a>}
+        {next && <a href={`/${lang}/docs/xylem/${next.data.slug}`}>{localizeText(next.data.title, lang)} →</a>}
       </nav>
     </article>
   </div>

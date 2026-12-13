@@ -1,6 +1,7 @@
 ---
 title: "架构"
 description: "一次推理请求经过三段："
+slug: design-architecture
 section: design
 order: 5
 lang: zh

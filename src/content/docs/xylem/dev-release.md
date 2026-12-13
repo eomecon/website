@@ -1,6 +1,7 @@
 ---
 title: "发布"
 description: "三段式 MAJOR.MINOR.PATCH（如 v2.6.0），遵循 SemVer。"
+slug: dev-release
 section: dev
 order: 9
 lang: zh

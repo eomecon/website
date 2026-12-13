@@ -1,6 +1,7 @@
 ---
 title: "排错"
 description: "xylem setup --agent codex 已会自动处理（检测到 app-server 早于配置修改时间就 SIGTERM）。"
+slug: guide-troubleshooting
 section: guide
 order: 4
 lang: zh

@@ -24,6 +24,8 @@ const docs = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    /** URL 里的名字，同一篇文档的各语言版本共用一个 slug */
+    slug: z.string(),
     section: z.enum(['guide', 'design', 'dev']),
     order: z.number(),
     lang: z.enum(LOCALES),
