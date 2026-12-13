@@ -1,7 +1,7 @@
 ---
 title: "配置"
 description: "配置文件默认在 ~/.xylem/config.json（保存时统一两空格缩进）："
-slug: guide-configuration
+page: guide-configuration
 section: guide
 order: 1
 lang: zh
@@ -16,7 +16,7 @@ lang: zh
 
 ## 示例
 
-见 [`config/example.json`](../../config/example.json)：
+见 [`config/example.json`](https://github.com/eomecon/xylem/blob/main/config/example.json)：
 
 ```json
 {

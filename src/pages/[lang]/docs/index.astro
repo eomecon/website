@@ -38,7 +38,7 @@ const href = (name: string) => `/${lang}/docs/xylem/${name}`;
           <ul class="space-y-3">
             {items.map((doc) => (
               <li>
-                <a href={href(doc.data.slug)} class="font-medium">{doc.data.title}</a>
+                <a href={href(doc.data.page)} class="font-medium">{doc.data.title}</a>
                 <p class="text-sm mt-1" style="color: var(--color-text-muted)">{doc.data.description}</p>
               </li>
             ))}

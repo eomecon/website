@@ -3,26 +3,37 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import { dict, localizeText, LOCALES, type Locale } from '../../../i18n';
 
+interface NavItem {
+  page: string;
+  section: 'guide' | 'design' | 'dev';
+  order: number;
+  title: string;
+}
+
 interface Props {
   doc: CollectionEntry<'docs'>;
   /** 当前语言下的翻译存在就用它；否则是回退用的简体原文 */
   fallback: boolean;
-  siblings: CollectionEntry<'docs'>[];
+  /** 侧栏与上一篇/下一篇：每项已经按当前语言选好标题 */
+  siblings: NavItem[];
 }
 
 export async function getStaticPaths() {
   const all = await getCollection('docs');
-  // 同一篇文档的各语言版本共用一个 slug（frontmatter 里的 slug，文件名带语言后缀）
+  // 同一篇文档的各语言版本共用一个 page（frontmatter 字段），文件名带语言后缀
   const groups = new Map<string, CollectionEntry<'docs'>[]>();
   for (const doc of all) {
-    const list = groups.get(doc.data.slug) ?? [];
+    const list = groups.get(doc.data.page) ?? [];
     list.push(doc);
-    groups.set(doc.data.slug, list);
+    groups.set(doc.data.page, list);
   }
 
-  const zhOnly = [...groups.values()]
-    .map((versions) => versions.find((v) => v.data.lang === 'zh') ?? versions[0])
-    .sort((a, b) => a.data.order - b.data.order);
+  /** 侧栏：每篇取当前语言的版本，没有译文就退回简体标题 */
+  const nav = (lang: Locale): NavItem[] =>
+    [...groups.values()]
+      .map((versions) => versions.find((v) => v.data.lang === lang) ?? versions.find((v) => v.data.lang === 'zh') ?? versions[0])
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((v) => ({ page: v.data.page, section: v.data.section, order: v.data.order, title: v.data.title }));
 
   const paths = [];
   for (const [slug, versions] of groups) {
@@ -30,8 +41,9 @@ export async function getStaticPaths() {
     for (const lang of LOCALES) {
       const sameLang = versions.find((v) => v.data.lang === lang);
       paths.push({
-        params: { lang, slug },
-        props: { doc: sameLang ?? zh, fallback: !sameLang, siblings: zhOnly },
+        // URL 保持 /{lang}/docs/xylem/<page>：xylem 是项目段，后面才是页面名
+        params: { lang, slug: `xylem/${slug}` },
+        props: { doc: sameLang ?? zh, fallback: !sameLang, siblings: nav(lang) },
       });
     }
   }
@@ -43,7 +55,7 @@ const t = dict(lang);
 const { doc, fallback, siblings } = Astro.props;
 const { Content } = await render(doc);
 
-const index = siblings.findIndex((d) => d.data.slug === doc.data.slug);
+const index = siblings.findIndex((d) => d.page === doc.data.page);
 const prev = index > 0 ? siblings[index - 1] : undefined;
 const next = index >= 0 && index < siblings.length - 1 ? siblings[index + 1] : undefined;
 
@@ -64,7 +76,7 @@ const hant = lang === 'zh-HK' || lang === 'zh-TW';
         ← {t['docs.title']}
       </a>
       {SECTIONS.map((section) => {
-        const items = siblings.filter((d) => d.data.section === section.key);
+        const items = siblings.filter((d) => d.section === section.key);
         if (items.length === 0) return null;
         return (
           <div class="mb-6">
@@ -73,10 +85,10 @@ const hant = lang === 'zh-HK' || lang === 'zh-TW';
               {items.map((item) => (
                 <li>
                   <a
-                    href={`/${lang}/docs/xylem/${item.data.slug}`}
-                    style={item.data.slug === doc.data.slug ? 'color: var(--color-text)' : 'color: var(--color-text-muted)'}
+                    href={`/${lang}/docs/xylem/${item.page}`}
+                    style={item.page === doc.data.page ? 'color: var(--color-text)' : 'color: var(--color-text-muted)'}
                   >
-                    {localizeText(item.data.title, lang)}
+                    {localizeText(item.title, lang)}
                   </a>
                 </li>
               ))}
@@ -99,11 +111,11 @@ const hant = lang === 'zh-HK' || lang === 'zh-TW';
 
       <nav class="mt-12 pt-6 flex justify-between text-sm" style="border-top: 1px solid var(--color-border)">
         {prev ? (
-          <a href={`/${lang}/docs/xylem/${prev.data.slug}`}>← {localizeText(prev.data.title, lang)}</a>
+          <a href={`/${lang}/docs/xylem/${prev.page}`}>← {localizeText(prev.title, lang)}</a>
         ) : (
           <span />
         )}
-        {next && <a href={`/${lang}/docs/xylem/${next.data.slug}`}>{localizeText(next.data.title, lang)} →</a>}
+        {next && <a href={`/${lang}/docs/xylem/${next.page}`}>{localizeText(next.title, lang)} →</a>}
       </nav>
     </article>
   </div>

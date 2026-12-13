@@ -1,7 +1,7 @@
 ---
 title: "路由"
 description: "请求里的 model 字段决定怎么选上游："
-slug: design-routing
+page: design-routing
 section: design
 order: 7
 lang: zh

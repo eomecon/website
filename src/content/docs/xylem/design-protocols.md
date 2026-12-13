@@ -1,7 +1,7 @@
 ---
 title: "协议入口"
 description: "三个推理入口共享同一套路由与上游逻辑，差别只在请求/响应格式。"
-slug: design-protocols
+page: design-protocols
 section: design
 order: 6
 lang: zh

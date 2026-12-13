@@ -1,7 +1,7 @@
 ---
 title: "开发"
 description: "完整流程见 流程（Issue → 分支 → PR → 合并 → 发版）。这里是最短路径："
-slug: dev-development
+page: dev-development
 section: dev
 order: 8
 lang: zh
@@ -160,4 +160,4 @@ key 只以环境变量传给容器，不会写进测试配置文件。
   状态码由 `core.ErrStatus` 决定
 - 提交前确认 `config.json` 未被测试写脏，且没有 key 进入版本库
 
-更完整的约定见 [`AGENTS.md`](../../AGENTS.md)。
+更完整的约定见 [`AGENTS.md`](https://github.com/eomecon/xylem/blob/main/AGENTS.md)。

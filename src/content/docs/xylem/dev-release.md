@@ -1,7 +1,7 @@
 ---
 title: "发布"
 description: "三段式 MAJOR.MINOR.PATCH（如 v2.6.0），遵循 SemVer。"
-slug: dev-release
+page: dev-release
 section: dev
 order: 9
 lang: zh
@@ -191,7 +191,7 @@ GitHub 上的制品由 tag 的 release workflow 生成：传错后 `gh run rerun
 
 ## 发布正文
 
-六段式模板见 [`.github/RELEASE_NOTES_TEMPLATE.md`](../../.github/RELEASE_NOTES_TEMPLATE.md)：
+六段式模板见 [`.github/RELEASE_NOTES_TEMPLATE.md`](https://github.com/eomecon/xylem/blob/main/.github/RELEASE_NOTES_TEMPLATE.md)：
 
 1. 亮点
 2. 新增
@@ -200,7 +200,7 @@ GitHub 上的制品由 tag 的 release workflow 生成：传错后 `gh run rerun
 5. 升级
 6. 校验
 
-自动分类规则见 [`.github/release.yml`](../../.github/release.yml)。
+自动分类规则见 [`.github/release.yml`](https://github.com/eomecon/xylem/blob/main/.github/release.yml)。
 
 正文支持 Markdown，变更清单末行请链到冻结的 CHANGELOG，而不是 main：
 
