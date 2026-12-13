@@ -17,4 +17,17 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+const docs = defineCollection({
+  // Ids are relative to src/content/docs, so xylem/guide-cli.md becomes "xylem/guide-cli"
+  // and the URL is /{lang}/docs/xylem/guide-cli.
+  loader: glob({ pattern: '**/*.md', base: './src/content/docs' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    section: z.enum(['guide', 'design', 'dev']),
+    order: z.number(),
+    lang: z.enum(LOCALES),
+  }),
+});
+
+export const collections = { blog, docs };

@@ -40,5 +40,11 @@
   "footer.source": "Source",
   "footer.site": "Site",
   "footer.built": "Built with Go and static pages",
-  "lang.switch": "中文"
+  "lang.switch": "中文",
+  "docs.title": "Docs",
+  "docs.subtitle": "How to use xylem, how it is built, and how it is developed",
+  "docs.guide": "Guides",
+  "docs.design": "Design",
+  "docs.dev": "Development",
+  "docs.fallback": "This page has not been translated yet — the Simplified Chinese original is shown below."
 }

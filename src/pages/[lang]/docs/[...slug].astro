@@ -1,0 +1,156 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import { dict, localizeText, LOCALES, type Locale } from '../../../i18n';
+
+interface Props {
+  doc: CollectionEntry<'docs'>;
+  /** 当前语言下的翻译存在就用它；否则是回退用的简体原文 */
+  fallback: boolean;
+  siblings: CollectionEntry<'docs'>[];
+}
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return LOCALES.flatMap((lang) =>
+    docs.map((doc) => {
+      // 一份简体正文服务四种语言：zh 直接命中；en/zh-HK/zh-TW 还没有译文时回退到简体，
+      // 页面上明确写出回退，读者不会以为自己在读母语原文。
+      const sameLang = docs.find((d) => d.id === doc.id && d.data.lang === lang);
+      return {
+        params: { lang, slug: doc.id },
+        props: {
+          doc: sameLang ?? doc,
+          fallback: !sameLang,
+          siblings: docs.filter((d) => d.data.lang === doc.data.lang).sort((a, b) => a.data.order - b.data.order),
+        },
+      };
+    }),
+  );
+}
+
+const lang = Astro.params.lang as Locale;
+const t = dict(lang);
+const { doc, fallback, siblings } = Astro.props;
+const { Content } = await render(doc);
+
+const index = siblings.findIndex((d) => d.id === doc.id);
+const prev = index > 0 ? siblings[index - 1] : undefined;
+const next = index >= 0 && index < siblings.length - 1 ? siblings[index + 1] : undefined;
+
+const SECTIONS = [
+  { key: 'guide', title: t['docs.guide'] },
+  { key: 'design', title: t['docs.design'] },
+  { key: 'dev', title: t['docs.dev'] },
+] as const;
+
+/** 繁体页面的正文用 opencc 在浏览器里转换，构建期只转标题与描述 */
+const hant = lang === 'zh-HK' || lang === 'zh-TW';
+---
+
+<Layout title={`${localizeText(doc.data.title, lang)} - ${t['site.title']}`} lang={lang}>
+  <div class="py-8 flex flex-col lg:flex-row gap-10">
+    <aside class="lg:w-56 shrink-0 lg:order-2 text-sm">
+      <a href={`/${lang}/docs`} class="inline-block mb-4" style="color: var(--color-text-muted)">
+        ← {t['docs.title']}
+      </a>
+      {SECTIONS.map((section) => {
+        const items = siblings.filter((d) => d.data.section === section.key);
+        if (items.length === 0) return null;
+        return (
+          <div class="mb-6">
+            <p class="font-medium mb-2">{section.title}</p>
+            <ul class="space-y-1">
+              {items.map((item) => (
+                <li>
+                  <a
+                    href={`/${lang}/docs/${item.id}`}
+                    style={item.id === doc.id ? 'color: var(--color-text)' : 'color: var(--color-text-muted)'}
+                  >
+                    {localizeText(item.data.title, lang)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </aside>
+
+    <article class="max-w-3xl min-w-0 lg:order-1">
+      <h1 class="text-3xl font-bold mb-3">{localizeText(doc.data.title, lang)}</h1>
+      {fallback && (
+        <p class="text-sm mb-6 px-3 py-2 rounded" style="background: var(--color-surface); color: var(--color-text-muted)">
+          {t['docs.fallback']}
+        </p>
+      )}
+      <div class="doc-body" data-hant={hant ? lang : undefined}>
+        <Content />
+      </div>
+
+      <nav class="mt-12 pt-6 flex justify-between text-sm" style="border-top: 1px solid var(--color-border)">
+        {prev ? (
+          <a href={`/${lang}/docs/${prev.id}`}>← {localizeText(prev.data.title, lang)}</a>
+        ) : (
+          <span />
+        )}
+        {next && <a href={`/${lang}/docs/${next.id}`}>{localizeText(next.data.title, lang)} →</a>}
+      </nav>
+    </article>
+  </div>
+</Layout>
+
+<script>
+  import * as OpenCC from 'opencc-js';
+
+  // 繁体：正文按当前地区在浏览器里转一次，省掉三份正文的维护
+  const target = document.querySelector<HTMLElement>('.doc-body[data-hant]');
+  if (target) {
+    const to = target.dataset.hant === 'zh-HK' ? 'hk' : 'twp';
+    const convert = OpenCC.Converter({ from: 'cn', to });
+    const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+    const nodes: Text[] = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+    for (const node of nodes) {
+      const text = node.nodeValue;
+      if (text && text.trim()) node.nodeValue = convert(text);
+    }
+  }
+</script>
+
+<style>
+  .doc-body :global(p) {
+    margin-bottom: 1rem;
+  }
+  .doc-body :global(ul),
+  .doc-body :global(ol) {
+    margin: 0 0 1rem 1.25rem;
+  }
+  .doc-body :global(ul) {
+    list-style: disc;
+  }
+  .doc-body :global(ol) {
+    list-style: decimal;
+  }
+  .doc-body :global(h2) {
+    margin: 2rem 0 0.75rem;
+  }
+  .doc-body :global(h3) {
+    margin: 1.5rem 0 0.5rem;
+  }
+  .doc-body :global(pre) {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+  }
+  .doc-body :global(table) {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+  }
+  .doc-body :global(th),
+  .doc-body :global(td) {
+    text-align: left;
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+</style>
