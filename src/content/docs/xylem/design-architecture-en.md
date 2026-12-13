@@ -6,8 +6,6 @@ section: design
 order: 5
 lang: en
 ---
-# Architecture
-
 ## Data flow
 
 ```

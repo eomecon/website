@@ -6,8 +6,6 @@ section: design
 order: 5
 lang: zh
 ---
-# 架构
-
 ## 数据流
 
 ```

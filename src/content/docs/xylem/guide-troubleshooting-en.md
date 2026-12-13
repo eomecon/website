@@ -6,8 +6,6 @@ section: guide
 order: 4
 lang: en
 ---
-# Troubleshooting
-
 ## The gateway won't start
 
 **`config not found`**: the gateway never creates a config on its own.

@@ -6,8 +6,6 @@ section: dev
 order: 8
 lang: zh
 ---
-# 开发
-
 ## 从零到第一个 PR
 
 完整流程见 [流程](https://github.com/eomecon/xylem/blob/main/docs/dev/workflow.md)（Issue → 分支 → PR → 合并 → 发版）。这里是最短路径：

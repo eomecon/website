@@ -6,8 +6,6 @@ section: dev
 order: 9
 lang: zh
 ---
-# 发布
-
 ## 版本号
 
 三段式 `MAJOR.MINOR.PATCH`（如 `v2.6.0`），遵循 SemVer。

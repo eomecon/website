@@ -6,8 +6,6 @@ section: guide
 order: 1
 lang: en
 ---
-# Configuration
-
 The config file lives at `~/.xylem/config.json` by default (always saved with two-space indentation):
 
 - Directory permissions `0700`, file permissions `0600`

@@ -6,8 +6,6 @@ section: guide
 order: 3
 lang: zh
 ---
-# SurrealDB 集成：启动指南
-
 网关的运行时状态（请求日志、模型冷却、执行轨迹、修复知识）会投影到 SurrealDB，获得结构化查询、
 聚合和实时订阅。**默认开启**（`storage.surrealdb.enable: true`）：连不上数据库时启动打一条警告、
 自动降级回文件账本（`stats.jsonl` / `trajectory.jsonl`），网关照常服务；只有**显式写了**

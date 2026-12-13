@@ -6,8 +6,6 @@ section: dev
 order: 8
 lang: en
 ---
-# Development
-
 ## From zero to your first PR
 
 For the full flow, see [workflow](https://github.com/eomecon/xylem/blob/main/docs/dev/workflow.md) (issue → branch → PR → merge → release). The shortest path is here:

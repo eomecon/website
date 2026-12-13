@@ -6,8 +6,6 @@ section: design
 order: 7
 lang: zh
 ---
-# 路由
-
 请求里的 `model` 字段决定怎么选上游：
 
 | 写法 | 行为 |

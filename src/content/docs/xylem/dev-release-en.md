@@ -6,8 +6,6 @@ section: dev
 order: 9
 lang: en
 ---
-# Release
-
 ## Version numbers
 
 Three-part `MAJOR.MINOR.PATCH` (such as `v2.6.0`), following SemVer.

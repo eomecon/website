@@ -6,8 +6,6 @@ section: guide
 order: 1
 lang: zh
 ---
-# 配置
-
 配置文件默认在 `~/.xylem/config.json`（保存时统一两空格缩进）：
 
 - 目录权限 `0700`，文件权限 `0600`

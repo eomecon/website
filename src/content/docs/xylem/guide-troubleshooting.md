@@ -6,8 +6,6 @@ section: guide
 order: 4
 lang: zh
 ---
-# 排错
-
 ## 网关起不来
 
 **`config not found`**：网关不会自动创建配置。

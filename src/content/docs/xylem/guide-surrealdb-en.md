@@ -6,8 +6,6 @@ section: guide
 order: 3
 lang: en
 ---
-# SurrealDB integration: getting started
-
 The gateway's runtime state (request log, model cooldown, trajectory, fix knowledge) is projected into SurrealDB,
 which brings structured queries, aggregation and live subscriptions. **On by default**
 (`storage.surrealdb.enable: true`): when the database is unreachable, startup logs one warning and the gateway

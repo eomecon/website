@@ -6,8 +6,6 @@ section: design
 order: 7
 lang: en
 ---
-# Routing
-
 The `model` field in the request decides how an upstream is chosen:
 
 | Form | Behavior |

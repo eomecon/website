@@ -6,8 +6,6 @@ section: guide
 order: 2
 lang: en
 ---
-# CLI
-
 One binary, `xylem`: no arguments prints help, subcommands handle the gateway and agent setup.
 
 ```

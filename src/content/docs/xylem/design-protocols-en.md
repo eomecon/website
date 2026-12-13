@@ -6,8 +6,6 @@ section: design
 order: 6
 lang: en
 ---
-# Protocol entry
-
 The three inference entries share the same routing and upstream logic. Only the request/response format differs.
 
 | Entry | Path | Used by | Upstream requirement |
