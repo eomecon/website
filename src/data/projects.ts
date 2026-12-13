@@ -133,6 +133,7 @@ xylem setup --agent codex --model auto       # 非交互写入`,
     github: 'https://github.com/eomecon/mink',
     gitee: 'https://gitee.com/eomecon/mink',
     gitcode: 'https://gitcode.com/eomecon/mink',
+    docs: '/docs/mink',
     tags: ['Database', 'CLI', 'Go'],
     features: {
       zh: [
