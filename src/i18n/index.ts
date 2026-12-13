@@ -69,6 +69,8 @@ const HK_VOCAB: Array<[RegExp, string]> = [...COMMON_VOCAB,
   [/説/g, '說'],
   [/字段/g, '欄位'],
   [/內存/g, '記憶體'],
+  [/密鑰/g, '金鑰'],
+  [/隻(?=改|填|認|有|要|能|需|做|看|用)/g, '只'],
   [/我構建面向開發者的/g, '我為開發者打造'],
   [/構建/g, '打造'],
   [/面向/g, '針對'],
@@ -92,6 +94,10 @@ const TW_VOCAB: Array<[RegExp, string]> = [...COMMON_VOCAB,
   [/批量/g, '批次'],
   [/執行時/g, '執行階段'],
   [/郵箱/g, '電子信箱'],
+  [/密鑰/g, '金鑰'],
+  [/最後一公里/g, '最後一哩路'],
+  // opencc 把副詞「只」誤轉成量詞「隻」，這裡只修它後面接動詞的情形
+  [/隻(?=改|填|認|有|要|能|需|做|看|用)/g, '只'],
 ];
 
 function applyVocab(text: string, vocab: Array<[RegExp, string]>): string {
