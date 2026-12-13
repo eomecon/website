@@ -135,6 +135,26 @@ code {
   border: 1px solid var(--color-border-subtle);
 }
 
+/* Code blocks — one definition for the whole site (blog, docs, anything that renders markdown).
+   Inside <pre>, reset the inline `code` chip: its background, border and padding would otherwise
+   turn every block into a row of small tags. */
+pre {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.875em;
+}
+
 /* Selection guide */
 .selection-guide {
   background: var(--color-card);
