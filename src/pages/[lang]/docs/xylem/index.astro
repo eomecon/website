@@ -1,0 +1,52 @@
+---
+// SPDX-License-Identifier: MIT
+// AI-Generated: true
+import { getCollection } from 'astro:content';
+import Layout from '../../../../layouts/Layout.astro';
+import { dict, LOCALES, type Locale } from '../../../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const t = dict(lang);
+
+// 只有简体正文；繁体与英文由同一份内容按回退规则展示（见 [...slug].astro）
+const docs = (await getCollection('docs', ({ data }) => data.lang === 'zh')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const SECTIONS = [
+  { key: 'guide', title: t['docs.guide'] },
+  { key: 'design', title: t['docs.design'] },
+  { key: 'dev', title: t['docs.dev'] },
+] as const;
+
+const href = (name: string) => `/${lang}/docs/xylem/${name}`;
+---
+
+<Layout title={`${t['docs.title']} - ${t['site.title']}`} lang={lang}>
+  <section class="py-8 max-w-3xl">
+    <h1 class="text-3xl font-bold mb-4">{t['docs.title']}</h1>
+    <p class="text-lg mb-8" style="color: var(--color-text-secondary)">{t['docs.subtitle']}</p>
+
+    {SECTIONS.map((section) => {
+      const items = docs.filter((doc) => doc.data.section === section.key);
+      if (items.length === 0) return null;
+      return (
+        <div class="mb-10">
+          <h2 class="text-xl font-semibold mb-3">{section.title}</h2>
+          <ul class="space-y-3">
+            {items.map((doc) => (
+              <li>
+                <a href={href(doc.data.page)} class="font-medium">{doc.data.title}</a>
+                <p class="text-sm mt-1" style="color: var(--color-text-muted)">{doc.data.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+  </section>
+</Layout>
