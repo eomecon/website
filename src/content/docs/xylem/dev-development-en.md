@@ -3,12 +3,12 @@ title: "Development"
 description: "For the full flow, see workflow (issue → branch → PR → merge → release). The shortest path is here:"
 page: dev-development
 section: dev
-order: 8
+order: 15
 lang: en
 ---
 ## From zero to your first PR
 
-For the full flow, see [workflow](https://github.com/eomecon/xylem/blob/main/docs/dev/workflow.md) (issue → branch → PR → merge → release). The shortest path is here:
+For the full flow, see [workflow](https://eomecon.com/en/docs/xylem/dev-workflow) (issue → branch → PR → merge → release). The shortest path is here:
 
 ```bash
 # 1. Open an issue (state the symptom, the expectation, the scope, the acceptance criteria)

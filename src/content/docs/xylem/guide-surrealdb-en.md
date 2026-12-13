@@ -13,7 +13,7 @@ falls back to the file ledgers (`stats.jsonl` / `trajectory.jsonl`) while it kee
 `"enable": true` was written **explicitly** and authentication fails does startup error out (with the default-on
 setting an auth failure also degrades, with just a warning). An explicit `false` means no database connection at
 all, only the file ledgers. For the design trade-offs see
-[docs/design/surrealdb-integration-design.md](https://github.com/eomecon/xylem/blob/main/docs/design/surrealdb-integration-design.md).
+[docs/design/surrealdb-integration-design.md](https://eomecon.com/en/docs/xylem/design-surrealdb-integration-design).
 
 Two ways to start, one codebase:
 

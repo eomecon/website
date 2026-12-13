@@ -3,12 +3,12 @@ title: "开发"
 description: "完整流程见 流程（Issue → 分支 → PR → 合并 → 发版）。这里是最短路径："
 page: dev-development
 section: dev
-order: 8
+order: 15
 lang: zh
 ---
 ## 从零到第一个 PR
 
-完整流程见 [流程](https://github.com/eomecon/xylem/blob/main/docs/dev/workflow.md)（Issue → 分支 → PR → 合并 → 发版）。这里是最短路径：
+完整流程见 [流程](https://eomecon.com/zh/docs/xylem/dev-workflow)（Issue → 分支 → PR → 合并 → 发版）。这里是最短路径：
 
 ```bash
 # 1. 开 Issue（写清现象、期望、范围、验收）

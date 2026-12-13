@@ -3,7 +3,7 @@ title: "Release"
 description: "Three-part MAJOR.MINOR.PATCH (such as v2.6.0), following SemVer."
 page: dev-release
 section: dev
-order: 9
+order: 17
 lang: en
 ---
 ## Version numbers

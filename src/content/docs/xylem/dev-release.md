@@ -3,7 +3,7 @@ title: "发布"
 description: "三段式 MAJOR.MINOR.PATCH（如 v2.6.0），遵循 SemVer。"
 page: dev-release
 section: dev
-order: 9
+order: 17
 lang: zh
 ---
 ## 版本号
