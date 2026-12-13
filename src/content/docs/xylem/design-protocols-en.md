@@ -1,12 +1,16 @@
 ---
 title: "Protocol entry"
-description: "The three inference entries share the same routing and upstream logic. Only the request/response format differs."
+description: "Claude Code speaks Anthropic, Codex speaks Responses, everything else speaks OpenAI Chat. Offer only one entrypoint and half the agents can't connect."
 page: design-protocols
 section: design
 order: 6
 lang: en
 ---
-The three inference entries share the same routing and upstream logic. Only the request/response format differs.
+## Why three entrypoints
+
+Claude Code speaks Anthropic, Codex speaks Responses, everything else speaks OpenAI Chat. Offer only one entrypoint and half the agents can't connect.
+
+Xylem offers three entrypoints, unified into one internal structure. Clients don't need to know what's behind — the gateway handles the conversion.
 
 | Entry | Path | Used by | Upstream requirement |
 |---|---|---|---|

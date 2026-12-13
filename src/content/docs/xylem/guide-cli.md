@@ -1,12 +1,16 @@
 ---
 title: "CLI"
-description: "单二进制 xylem：无参数打印帮助，子命令负责网关与 Agent 配置。"
+description: "每个 agent 的配置方式不同：有的要改 toml，有的要改 json，有的要改 yaml。换一次模型，要翻好几份文档。"
 page: guide-cli
 section: guide
 order: 2
 lang: zh
 ---
-单二进制 `xylem`：无参数打印帮助，子命令负责网关与 Agent 配置。
+## 一个命令，走完最后一公里
+
+每个 agent 的配置方式不同：有的要改 toml，有的要改 json，有的要改 yaml。换一次模型，要翻好几份文档。
+
+`xylem` 把这些收成一条命令。无参数打印帮助，子命令负责网关与 Agent 配置：
 
 ```
 xylem serve [--addr :10178]              启动网关（默认 :10178）

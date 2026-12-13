@@ -1,12 +1,16 @@
 ---
 title: "CLI"
-description: "One binary, xylem: no arguments prints help, subcommands handle the gateway and agent setup."
+description: "Every agent has its own config format: toml, json, yaml. Switch a model and you're reading several docs."
 page: guide-cli
 section: guide
 order: 2
 lang: en
 ---
-One binary, `xylem`: no arguments prints help, subcommands handle the gateway and agent setup.
+## One command, the last mile covered
+
+Every agent has its own config format: toml, json, yaml. Switch a model and you're reading several docs.
+
+`xylem` turns that into one command. No arguments prints help; subcommands handle the gateway and agent setup:
 
 ```
 xylem serve [--addr :10178]              Start the gateway (default :10178)

@@ -1,11 +1,15 @@
 ---
 title: "排错"
-description: "xylem setup --agent codex 已会自动处理（检测到 app-server 早于配置修改时间就 SIGTERM）。"
+description: "报错信息看不懂、配置改了没生效、agent 连不上 —— 这些问题通常有固定的解法。按场景分类，找到你的问题，照着做就行。"
 page: guide-troubleshooting
 section: guide
 order: 4
 lang: zh
 ---
+## 遇到问题，先看这里
+
+报错信息看不懂、配置改了没生效、agent 连不上 —— 这些问题通常有固定的解法。按场景分类，找到你的问题，照着做就行。
+
 ## 网关起不来
 
 **`config not found`**：网关不会自动创建配置。

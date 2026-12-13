@@ -1,11 +1,15 @@
 ---
 title: "Troubleshooting"
-description: "xylem setup --agent codex already handles this (it sends SIGTERM when it finds an app-server older than the config change)."
+description: "Error messages that don't make sense, config changes that don't take effect, agents that won't connect — these usually have a fixed answer. Grouped by scenario:"
 page: guide-troubleshooting
 section: guide
 order: 4
 lang: en
 ---
+## Start here when something goes wrong
+
+Error messages that don't make sense, config changes that don't take effect, agents that won't connect — these usually have a fixed answer. Grouped by scenario: find yours and follow it.
+
 ## The gateway won't start
 
 **`config not found`**: the gateway never creates a config on its own.
