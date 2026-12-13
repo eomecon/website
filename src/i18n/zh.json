@@ -41,6 +41,7 @@
   "footer.source": "源码",
   "footer.site": "本站",
   "footer.built": "以 Go 与静态页面构建",
+  "footer.aiNote": "本站文档由 AI 生成（含翻译），与代码不一致时以仓库代码为准",
   "lang.switch": "English",
   "docs.title": "文档",
   "docs.subtitle": "xylem 的使用、设计与开发文档",

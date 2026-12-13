@@ -140,6 +140,8 @@ const DICT_OVERRIDES: Partial<Record<Locale, Partial<Record<keyof Dict, string>>
   'zh-TW': {
     'nav.docs': '說明文件',
     'docs.title': '說明文件',
+    // 页脚那句：opencc 把「文档」转成「文件」，台湾读起来像 file，改成「說明文件」
+    'footer.aiNote': '本站說明文件由 AI 生成（含翻譯），與程式碼不一致時以倉庫程式碼為準',
   },
 };
 

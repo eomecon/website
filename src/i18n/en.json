@@ -41,6 +41,7 @@
   "footer.source": "Source",
   "footer.site": "Site",
   "footer.built": "Built with Go and static pages",
+  "footer.aiNote": "Documentation here is AI-generated, translations included; where it disagrees with the code, the code wins",
   "lang.switch": "中文",
   "docs.title": "Docs",
   "docs.subtitle": "How to use xylem, how it is built, and how it is developed",
