@@ -133,6 +133,13 @@ const DICT_OVERRIDES: Partial<Record<Locale, Partial<Record<keyof Dict, string>>
   'zh-HK': {
     'nav.blog': '網誌',
     'blog.title': '網誌',
+    // opencc 会把「文档」转成「文件」，在导航里读起来像 file，按两地习惯改写
+    'nav.docs': '文檔',
+  },
+  // 台湾把「文档」叫「說明文件」；同样避开 opencc 的「文件」
+  'zh-TW': {
+    'nav.docs': '說明文件',
+    'docs.title': '說明文件',
   },
 };
 
