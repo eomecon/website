@@ -28,7 +28,7 @@ The second one is the real pain: `catalog.json` holds a single `sha256` per skil
 
 ## Format
 
-```
+```text
 --- xylem-skill v1 ---
 {
   "name": "code-review",
@@ -87,7 +87,7 @@ Section count, byte sizes and hashes are **not written into the header**; they a
 
 ### Sections
 
-```
+```text
 :::section id=<id> [title="..."] [when="*.go, *.ts"] [always]
 body markdown
 :::
@@ -116,7 +116,7 @@ Each section hashes on its own as `sha256(id + "\x00" + text)`: editing one sect
 
 In practice `code-review` and `repo-audit` have four byte-identical sections:
 
-```
+```text
 repo-audit#language-rules--default            == code-review#language-rules--default   (406B)
 repo-audit#language-rules--go                 == code-review#language-rules--go        (2444B)
 repo-audit#language-rules--typescript-javascript == code-review#…                       (586B)
@@ -127,7 +127,7 @@ repo-audit#language-rules                    == code-review#language-rules      
 
 The syntax is `[source!]skill#section`:
 
-```
+```text
 code-review#language-rules--go                  same directory
 xylem-toolkit!code-review#language-rules--go    another repo / source
 https://git.example/r.git!code-review#go        URL written out
@@ -175,7 +175,7 @@ Reference implementation: `internal/skillfile` (`Parse` / `Render` / `Validate` 
 
 ## Measured conversion (`go test ./internal/skillfile -run TestConvertRealToolkit -v`)
 
-```
+```text
 lazy-coding   2711B whole | head  257B |  2 sections | largest the-smallest-complete-change 2032B (84%)
 code-review   7158B whole | head  234B |  9 sections | largest language-rules--go           2444B (37%)
 repo-audit    7318B whole | head  283B |  8 sections | largest language-rules--go           2444B (37%)

@@ -14,7 +14,7 @@ Move the gateway's runtime state (request log, model cooldown, config) off local
 
 ### Scenario 1: An operator queries the error rate
 
-```
+```text
 $ curl http://localhost:10178/api/stats/query \
   -d '{"sql": "SELECT model, count() AS errors FROM stats WHERE error IS NOT NONE AND time > time::now() - 1h GROUP BY model"}'
 
@@ -30,7 +30,7 @@ $ curl http://localhost:10178/api/stats/query \
 
 ### Scenario 2: Live console refresh
 
-```
+```text
 [console frontend]
 1. Open a WebSocket connection to /api/stats/live
 2. Subscribe to changes on the stats table
@@ -41,7 +41,7 @@ $ curl http://localhost:10178/api/stats/query \
 
 ### Scenario 3: Config shared across instances
 
-```
+```text
 [instance A] changes the config: adds a new provider
 [instance B] receives the change over a live query and reloads the config automatically
 ```
@@ -50,7 +50,7 @@ $ curl http://localhost:10178/api/stats/query \
 
 ### Scenario 4: Knowledge base integration (future)
 
-```
+```text
 [user] asks "how do I configure an Anthropic provider"
 [gateway]
 1. Retrieves the relevant documents from the knowledge table in SurrealDB (vector + BM25)
@@ -90,7 +90,7 @@ DEFINE INDEX idx_status ON stats FIELDS status;
 
 **API**:
 
-```
+```text
 GET /api/stats
 → returns the 200 most recent requests (compatible with the existing endpoint)
 
@@ -128,7 +128,7 @@ DEFINE INDEX idx_model ON cooldown FIELDS model UNIQUE;
 
 **API**:
 
-```
+```text
 GET /api/cooldown
 → returns every model currently in cooldown
 
@@ -164,7 +164,7 @@ DEFINE INDEX idx_key ON config FIELDS key UNIQUE;
 
 **API**:
 
-```
+```text
 GET /api/config
 → returns the full config
 
@@ -206,7 +206,7 @@ GET /api/config/live
 
 **CLI commands**:
 
-```
+```bash
 xylem migrate stats --from stats.jsonl --to surrealdb://localhost:8000
 xylem migrate cooldown --from cooldown.json --to surrealdb://localhost:8000
 xylem migrate config --from config.json --to surrealdb://localhost:8000
