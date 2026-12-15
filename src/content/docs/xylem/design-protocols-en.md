@@ -3,7 +3,7 @@ title: "Protocol entry"
 description: "Claude Code speaks Anthropic, Codex speaks Responses, everything else speaks OpenAI Chat. Offer only one entrypoint and half the agents can't connect."
 page: design-protocols
 section: design
-order: 6
+order: 5
 lang: en
 ---
 ## Why three entrypoints

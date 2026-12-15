@@ -3,7 +3,7 @@ title: "Architecture"
 description: "A few agents, three protocols, several vendors. If every agent talks to vendors directly, keys scatter across all of them, and switching vendors means editing e"
 page: design-architecture
 section: design
-order: 5
+order: 4
 lang: en
 ---
 ## Why it's shaped this way

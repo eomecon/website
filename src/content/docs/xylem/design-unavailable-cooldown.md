@@ -3,7 +3,7 @@ title: "不可用模型的阶梯式冷却"
 description: "本文是设计的规范来源。写它是因为一个真实现象：某个厂商的 API key 过期之后，那个 厂商每次请求都被再试一次 —— 每次都失败、每次都拖慢一轮 —— 而没有任何东西把它 标成「暂时别试」。"
 page: design-unavailable-cooldown
 section: design
-order: 10
+order: 7
 lang: zh
 ---
 本文是设计的**规范来源**。写它是因为一个真实现象：某个厂商的 API key 过期之后，那个

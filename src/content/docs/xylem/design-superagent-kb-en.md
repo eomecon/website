@@ -3,7 +3,7 @@ title: "superagent knowledge base P0.5: norms, decisions, lessons"
 description: "Status: draft, reviewed alongside superagent-p0.md (Issue #23 / PR #24)."
 page: design-superagent-kb
 section: design
-order: 11
+order: 8
 lang: en
 ---
 > The goal is not "retrieval works" but **getting every agent and every person to write code in one style**.

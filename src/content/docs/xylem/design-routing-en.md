@@ -3,7 +3,7 @@ title: "Routing"
 description: "You've configured several providers and models. A request comes in — which one handles it? Pin one model and a single outage breaks the whole chain; leave it to"
 page: design-routing
 section: design
-order: 7
+order: 6
 lang: en
 ---
 ## Several providers — which one to pick

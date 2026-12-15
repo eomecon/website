@@ -3,7 +3,7 @@ title: "给 owner 的一页"
 description: "流程规范在 workflow.md。这一页只讲你要做什么——其余都是 agent 的活。"
 page: dev-for-owner
 section: dev
-order: 19
+order: 14
 lang: zh
 ---
 流程规范在 [`workflow.md`](https://eomecon.com/zh/docs/xylem/dev-workflow)。这一页只讲**你要做什么**——其余都是 agent 的活。

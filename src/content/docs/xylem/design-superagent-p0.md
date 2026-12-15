@@ -3,7 +3,7 @@ title: "superagent 设计要点 v0.1（P0：先自己能用）"
 description: "状态：草案，供评审。本文刻意把第一期压到最低：先在本机跑通、自己每天用起来，再谈编排与协作。"
 page: design-superagent-p0
 section: design
-order: 12
+order: 9
 lang: zh
 ---
 > 一句话：**基于 xylem-gateway 衍生的 agent 编排产品——agent 从不持有厂商密钥，只持有一个 gateway 令牌。**

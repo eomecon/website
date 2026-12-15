@@ -3,7 +3,7 @@ title: "两档环境 × 两种跑法"
 description: "xylem-gateway 本机只分两档数据环境：验证（verify）和正式（stable）。每档都有两种跑法： 本地二进制（make dev / make stable，不碰 docker）和 docker（make dev-docker / make stable-docker）。 端口、数据目录、compose "
 page: dev-environments
 section: dev
-order: 18
+order: 13
 lang: zh
 ---
 xylem-gateway 本机只分两档数据环境：**验证**（verify）和**正式**（stable）。每档都有两种跑法：
@@ -20,9 +20,9 @@ xylem-gateway 本机只分两档数据环境：**验证**（verify）和**正式
 | 目标 | 跑法 | 端口 | 数据目录 | 镜像 tag / 项目名 |
 |------|------|------|----------|-------------------|
 | `make dev` | 本地 `./xylem serve`，改 `*.go` 自动重建重启 | gateway `10179` | `~/.xylem-verify` | — |
-| `make dev-docker` | compose 验证栈 | `10179` / surreal `20203` | `~/.xylem-verify` | `xylem-gateway:dev`，项目 `xylem-verify` |
+| `make dev-docker` | compose 验证栈（只有网关） | gateway `10179` | `~/.xylem-verify` | `xylem-gateway:dev`，项目 `xylem-verify` |
 | `make stable` | 本地 `./xylem serve` | gateway `10178` | `~/.xylem` | — |
-| `make stable-docker` | compose 正式栈 | `10178` / surreal `20202` | `~/.xylem` | `xylem-gateway:stable`，项目 `xylem-gateway` |
+| `make stable-docker` | compose 正式栈（只有网关） | gateway `10178` | `~/.xylem` | `xylem-gateway:stable`，项目 `xylem-gateway` |
 
 ---
 
@@ -43,7 +43,7 @@ make dev
 
 ### `make dev-docker`（验证容器化产物）
 
-构建 `xylem-gateway:dev` 镜像并起验证栈（端口 `10179` / surreal `20203`，独立 compose 项目 `xylem-verify`）。
+构建 `xylem-gateway:dev` 镜像并起验证栈（只有网关，端口 `10179`，独立 compose 项目 `xylem-verify`）。
 
 ```bash
 make dev-docker
@@ -66,7 +66,7 @@ make dev-docker-down     # 停掉（卷保留）
 
 ### `make stable-docker`（正式部署，只认镜像）
 
-构建 `xylem-gateway:stable` 镜像并起正式栈（端口 `10178` / surreal `20202`）。
+构建 `xylem-gateway:stable` 镜像并起正式栈（只有网关，端口 `10178`）。
 项目名固定 `xylem-gateway`，与主工作区起的正式容器同一个——从 worktree 里跑也不会起成新栈撞端口。
 
 ```bash

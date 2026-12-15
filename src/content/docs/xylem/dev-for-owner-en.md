@@ -3,7 +3,7 @@ title: "One page for the owner"
 description: "The process lives in workflow.md. This page covers only what you do — the rest is the agent's job."
 page: dev-for-owner
 section: dev
-order: 19
+order: 14
 lang: en
 ---
 The process lives in [`workflow.md`](https://eomecon.com/en/docs/xylem/dev-workflow). This page covers only **what you do** — the rest is the agent's job.

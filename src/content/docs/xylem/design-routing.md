@@ -3,7 +3,7 @@ title: "路由"
 description: "配置了多家厂商、多个模型，请求来了选哪个？写死一个模型，某家挂了整个链路就断；全交给客户端，每个 agent 都要自己写降级逻辑。"
 page: design-routing
 section: design
-order: 7
+order: 6
 lang: zh
 ---
 ## 多家厂商，怎么选

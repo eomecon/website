@@ -3,7 +3,7 @@ title: "架构"
 description: "三五个 agent，三套协议，多家厂商。如果每个 agent 直接连厂商，key 散在各处，换厂商要改每个 agent。"
 page: design-architecture
 section: design
-order: 5
+order: 4
 lang: zh
 ---
 ## 为什么这样设计

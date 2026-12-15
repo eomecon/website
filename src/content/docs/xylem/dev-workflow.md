@@ -3,7 +3,7 @@ title: "开发流程：Issue → 分支 → PR → 合并 → 发布"
 description: "本文是流程的规范来源。AGENTS.md 和 skill 里引用它，不重复写细节。"
 page: dev-workflow
 section: dev
-order: 16
+order: 11
 lang: zh
 ---
 本文是流程的**规范来源**。`AGENTS.md` 和 skill 里引用它，不重复写细节。

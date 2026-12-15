@@ -3,7 +3,7 @@ title: "Two environments × two ways to run"
 description: "xylem-gateway has only two data environments on this machine: verify and stable. Each has two ways to run: the local binary (make dev / make stable, no docker) "
 page: dev-environments
 section: dev
-order: 18
+order: 13
 lang: en
 ---
 xylem-gateway has only two data environments on this machine: **verify** and **stable**. Each has two ways to run:
@@ -20,9 +20,9 @@ One table to remember it all:
 | Target | How it runs | Port | Data directory | Image tag / project name |
 |------|------|------|----------|-------------------|
 | `make dev` | Local `./xylem serve`, rebuilds and restarts on `*.go` changes | gateway `10179` | `~/.xylem-verify` | — |
-| `make dev-docker` | compose verify stack | `10179` / surreal `20203` | `~/.xylem-verify` | `xylem-gateway:dev`, project `xylem-verify` |
+| `make dev-docker` | compose verify stack (gateway only) | gateway `10179` | `~/.xylem-verify` | `xylem-gateway:dev`, project `xylem-verify` |
 | `make stable` | Local `./xylem serve` | gateway `10178` | `~/.xylem` | — |
-| `make stable-docker` | compose stable stack | `10178` / surreal `20202` | `~/.xylem` | `xylem-gateway:stable`, project `xylem-gateway` |
+| `make stable-docker` | compose stable stack (gateway only) | gateway `10178` | `~/.xylem` | `xylem-gateway:stable`, project `xylem-gateway` |
 
 ---
 
@@ -43,7 +43,7 @@ make dev
 
 ### `make dev-docker` (verify the containerized artifact)
 
-Builds the `xylem-gateway:dev` image and starts the verify stack (port `10179` / surreal `20203`, its own compose project `xylem-verify`).
+Builds the `xylem-gateway:dev` image and starts the verify stack (gateway only, port `10179`, its own compose project `xylem-verify`).
 
 ```bash
 make dev-docker
@@ -66,7 +66,7 @@ make dev-docker-down     # stop it (volumes kept)
 
 ### `make stable-docker` (the stable deployment, image only)
 
-Builds the `xylem-gateway:stable` image and starts the stable stack (port `10178` / surreal `20202`).
+Builds the `xylem-gateway:stable` image and starts the stable stack (gateway only, port `10178`).
 The project name is fixed at `xylem-gateway`, the same one the stable containers started from the main worktree use — running from a worktree will not start a new stack and collide on ports.
 
 ```bash

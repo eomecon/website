@@ -3,7 +3,7 @@ title: "superagent design notes v0.1 (P0: get it working for myself first)"
 description: "Status: draft, for review. This doc deliberately keeps phase one as small as possible: first make it run on this machine and use it every day, then talk about o"
 page: design-superagent-p0
 section: design
-order: 12
+order: 9
 lang: en
 ---
 > In one line: **an agent orchestration product built on xylem-gateway — an agent never holds a vendor key, only a gateway token.**

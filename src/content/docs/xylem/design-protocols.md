@@ -3,7 +3,7 @@ title: "协议入口"
 description: "Claude Code 只认 Anthropic，Codex 只认 Responses，别的工具只认 OpenAI Chat。如果只提供一个入口，总有一半 agent 用不了。"
 page: design-protocols
 section: design
-order: 6
+order: 5
 lang: zh
 ---
 ## 为什么是三个入口

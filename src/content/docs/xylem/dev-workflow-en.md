@@ -3,7 +3,7 @@ title: "Development workflow: issue → branch → PR → merge → release"
 description: "This document is the normative source for the process. AGENTS.md and skills point at it instead of repeating the details."
 page: dev-workflow
 section: dev
-order: 16
+order: 11
 lang: en
 ---
 This document is the **normative source** for the process. `AGENTS.md` and skills point at it instead of repeating the details.

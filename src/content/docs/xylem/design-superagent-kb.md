@@ -3,7 +3,7 @@ title: "superagent 知识库 P0.5：规范、决策、经验"
 description: "状态：草案，配合 superagent-p0.md 评审（Issue #23 / PR #24）。"
 page: design-superagent-kb
 section: design
-order: 11
+order: 8
 lang: zh
 ---
 > 目标不是"能检索"，而是**让所有 agent 和人都写出同一套风格的代码**。

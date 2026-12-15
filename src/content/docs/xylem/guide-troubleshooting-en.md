@@ -3,7 +3,7 @@ title: "Troubleshooting"
 description: "Error messages that don't make sense, config changes that don't take effect, agents that won't connect — these usually have a fixed answer. Grouped by scenario:"
 page: guide-troubleshooting
 section: guide
-order: 4
+order: 3
 lang: en
 ---
 ## Start here when something goes wrong

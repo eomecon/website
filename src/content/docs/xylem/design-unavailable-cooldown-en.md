@@ -3,7 +3,7 @@ title: "Tiered cooldown for unavailable models"
 description: "This document is the source of truth for the design. It exists because of something real: once a vendor's API key has expired, every single request to that vend"
 page: design-unavailable-cooldown
 section: design
-order: 10
+order: 7
 lang: en
 ---
 This document is the **source of truth** for the design. It exists because of something real: once a

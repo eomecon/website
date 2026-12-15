@@ -3,7 +3,7 @@ title: "Development"
 description: "For the full flow, see workflow (issue → branch → PR → merge → release). The shortest path is here:"
 page: dev-development
 section: dev
-order: 15
+order: 10
 lang: en
 ---
 ## From zero to your first PR
