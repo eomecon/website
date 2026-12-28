@@ -53,6 +53,7 @@ export const projects: Project[] = [
         '工具调用：模型派发 exec_task，由 heron 执行，派发时确认一次，拒绝理由回灌给模型',
         'TUI 主界面：inline 模式（bubbletea v2），输入框在顶部，状态行与流式尾巴在下方；/ 命令补全；输入法候选框跟光标走',
         '会话生命周期：--session 按 id 恢复、退出打印可复制的恢复命令、silphium sessions 列表、7 天未活动自动回收（导出原文 + 摘要 + 候选 + 正文占位）',
+        '跨平台：Linux / macOS / Windows；Windows 支持 PowerShell irm 一键安装、服务管理、SurrealDB 自动安装与 silphium update',
       ],
       en: [
         'Memory loop: each turn extracts candidates, a human confirms adoption; pinned entries join every prompt, the rest are recalled by full-text search, and every entry traces back to its original turn',
@@ -62,10 +63,12 @@ export const projects: Project[] = [
         'Tool calls: the model dispatches exec_task, heron executes it, confirmed once, and a refusal flows back to the model as the reason',
         'TUI: inline mode (bubbletea v2), input box on top, status line and stream tail below; / command completion; IME candidate window follows the cursor',
         'Session lifecycle: --session restores by id, exit prints a copyable resume command, silphium sessions lists them, 7-day idle sessions auto-recycled (export + summary + candidates + placeholder)',
+        'Cross-platform: Linux / macOS / Windows; on Windows, install with one PowerShell irm command, with service management, automatic SurrealDB install and silphium update supported',
       ],
     },
     install: [
       'curl -fsSL https://eomecon.com/silphium/install.sh | sh',
+      'irm https://eomecon.com/silphium/install.ps1 | iex',
       'curl -fsSL https://eomecon.com/silphium/install.sh | sh -s -- --repo gitee',
       'curl -fsSL https://eomecon.com/silphium/install.sh | sh -s -- --repo gitcode',
     ],
