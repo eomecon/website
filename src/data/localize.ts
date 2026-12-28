@@ -20,6 +20,23 @@ export function localizedProject(p: Project, lang: Locale): Project {
     features: p.features
       ? { zh: p.features.zh.map(zhText), en: p.features.en }
       : undefined,
+    points: p.points
+      ? {
+          zh: p.points.zh.map((pt) => ({ t: zhText(pt.t), d: pt.d ? zhText(pt.d) : undefined })),
+          en: p.points.en,
+        }
+      : undefined,
+    story: p.story
+      ? {
+          zh: p.story.zh.map((s) => ({
+            eyebrow: zhText(s.eyebrow),
+            h2: zhText(s.h2),
+            lead: zhText(s.lead),
+            bullets: s.bullets.map(zhText),
+          })),
+          en: p.story.en,
+        }
+      : undefined,
     databases: p.databases?.map((d) => ({
       ...d,
       note: { zh: zhText(d.note.zh), en: d.note.en },

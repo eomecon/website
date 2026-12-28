@@ -7,6 +7,13 @@ export interface Database {
   };
 }
 
+export interface StorySection {
+  eyebrow: string;
+  h2: string;
+  lead: string;
+  bullets: string[];
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -22,9 +29,20 @@ export interface Project {
   tags: string[];
   // Detail sections. Only projects with content get them; the card grid and
   // the detail page read the same record.
+  /** 成对的观点：一句标题 + 一句说明（落地页卡片） */
+  points?: {
+    zh: { t: string; d?: string }[];
+    en: { t: string; d?: string }[];
+  };
+  /** 单句特性，没有标题/说明之分时用 */
   features?: {
     zh: string[];
     en: string[];
+  };
+  /** 落地页的一屏一个观点：eyebrow + 一句主张 + 一段说明 + 要点 */
+  story?: {
+    zh: StorySection[];
+    en: StorySection[];
   };
   databases?: Database[];
   install?: string[];
@@ -90,46 +108,114 @@ make build
     gitcode: 'https://gitcode.com/eomecon/xylem',
     docs: '/docs/xylem',
     tags: ['AI', 'Gateway', 'Router', 'Protocol', 'Go'],
-    features: {
+    points: {
       zh: [
-        '密钥收成一处',
-        '轮换改一处，接上的 agent 一起生效',
-        '切换只改一个地方',
-        '客户端只认 127.0.0.1:10178，换厂商改 gateway 这边就行',
-        '配置写一次',
-        'xylem tui 选 agent、选模型，写前备份，改坏能还原',
-        '三个入口互转',
-        'OpenAI Chat、Anthropic Messages、OpenAI Responses，请求与流式响应都转',
-        '真流式转发',
-        'stream 请求代上游走 SSE 并逐块回传，首帧近实时',
-        'Prompt 缓存',
-        'Anthropic cache_control 原样透传，统计分开缓存写入与命中',
-        '死循环熔断',
-        '同一会话重复同一个工具调用时直接拦下并提示换思路',
-        '执行轨迹沉淀',
-        '成功或失败的修复记成轨迹，再遇到同类报错自动注入解法',
-        '模型信息同步',
-        '从模型表同步，新模型通常不用改代码、不用重打包',
+        { t: '密钥收成一处', d: '轮换改一处，接上的 agent 一起生效' },
+        { t: '切换只改一个地方', d: '客户端只认 127.0.0.1:10178，换厂商改 gateway 这边就行' },
+        { t: '配置写一次', d: 'xylem tui 选 agent、选模型，写前备份，改坏能还原' },
+        { t: '三个入口互转', d: 'OpenAI Chat、Anthropic Messages、OpenAI Responses，请求与流式响应都转' },
+        { t: '真流式转发', d: 'stream 请求代上游走 SSE 并逐块回传，首帧近实时' },
+        { t: 'Prompt 缓存', d: 'Anthropic cache_control 原样透传，统计分开缓存写入与命中' },
+        { t: '死循环熔断', d: '同一会话重复同一个工具调用时直接拦下并提示换思路' },
+        { t: '执行轨迹沉淀', d: '成功或失败的修复记成轨迹，再遇到同类报错自动注入解法' },
+        { t: '模型信息同步', d: '从模型表同步，新模型通常不用改代码、不用重打包' },
       ],
       en: [
-        'Keys in one place',
-        'Rotate a key once, every agent picks it up',
-        'Switch vendors in one place',
-        'Clients only know 127.0.0.1:10178, changing vendors is a gateway-side edit',
-        'Config written once',
-        'xylem tui picks the agent and model, backs up first, restores if broken',
-        'Three entrypoints, one internal structure',
-        'OpenAI Chat, Anthropic Messages, OpenAI Responses — requests and streamed responses alike',
-        'True streaming',
-        'Stream requests go upstream over SSE and relay chunk by chunk, near-real-time first token',
-        'Prompt caching',
-        'Anthropic cache_control passes through, stats separate cache writes from reads',
-        'Loop breaker',
-        'A session repeating the same tool call gets stopped with a nudge',
-        'Trajectory capture',
-        'Every fix is recorded, the next matching error gets that fix injected',
-        'Model metadata syncs',
-        'From the model table, new models usually need no code change and no rebuild',
+        { t: 'Keys in one place', d: 'Rotate a key once, every agent picks it up' },
+        { t: 'Switch vendors in one place', d: 'Clients only know 127.0.0.1:10178, changing vendors is a gateway-side edit' },
+        { t: 'Config written once', d: 'xylem tui picks the agent and model, backs up first, restores if broken' },
+        { t: 'Three entrypoints, one internal structure', d: 'OpenAI Chat, Anthropic Messages, OpenAI Responses — requests and streamed responses alike' },
+        { t: 'True streaming', d: 'Stream requests go upstream over SSE and relay chunk by chunk, near-real-time first token' },
+        { t: 'Prompt caching', d: 'Anthropic cache_control passes through, stats separate cache writes from reads' },
+        { t: 'Loop breaker', d: 'A session repeating the same tool call gets stopped with a nudge' },
+        { t: 'Trajectory capture', d: 'Every fix is recorded, the next matching error gets that fix injected' },
+        { t: 'Model metadata syncs', d: 'From the model table, new models usually need no code change and no rebuild' },
+      ],
+    },
+    story: {
+      zh: [
+        {
+          eyebrow: '一个地址',
+          h2: '多 Agent、多厂商，只配一个地址',
+          lead: 'Claude Code、Codex CLI、OpenCode、Hermes 都指向 127.0.0.1:10178；OpenAI、Anthropic 和任意中转站排在网关后面，客户端一行都不用改。',
+          bullets: [
+            '多 Agent：一个 base URL，接几个客户端都行，各走各的会话',
+            '多厂商：按顺序尝试，某家限流或报错就在同一次请求里换下一家',
+            '配置一次：xylem tui 写入各 Agent 的配置，写前备份，改坏能还原',
+          ],
+        },
+        {
+          eyebrow: '厂商与密钥',
+          h2: '密钥收一处，换厂商改一行',
+          lead: 'OpenAI、Anthropic、任意中转站的 key 都存在网关里，厂商从上到下依次尝试。密钥不进客户端，也不进命令行和日志。',
+          bullets: [
+            '轮换一次，接上的 Agent 一起生效',
+            '某家限流或报错，同一次请求内换下一家',
+            'xylem tui 选 Agent 与模型，写前备份，改坏能还原',
+          ],
+        },
+        {
+          eyebrow: '稳定与省钱',
+          h2: '流式、缓存、熔断都在网关里做',
+          lead: 'stream 请求代上游走 SSE 并逐块回传；Anthropic 的 cache_control 原样透传，统计把缓存写入与命中分开记。',
+          bullets: [
+            '首帧近实时，客户端拿到的是逐块增量',
+            '缓存命中单独计数，账单看得懂',
+            '同一会话重复同一个工具调用，直接拦下并提示换思路',
+          ],
+        },
+        {
+          eyebrow: '可观测',
+          h2: '每条请求落到哪、多快，都看得见',
+          lead: '控制台记下客户端要的模型、网关实际选的厂商与模型、结果与耗时；修过的问题还会沉淀成轨迹，下次同类报错直接注入解法。',
+          bullets: [
+            '按客户端、意图、模型拆开看',
+            '成功或失败的修复记成轨迹，遇到同类错误自动带出解法',
+            '模型表同步，新模型通常不用改代码、不用重打包',
+          ],
+        },
+      ],
+      en: [
+        {
+          eyebrow: 'One address',
+          h2: 'Many agents, many vendors, one address',
+          lead: 'Claude Code, Codex CLI, OpenCode and Hermes all point at 127.0.0.1:10178; OpenAI, Anthropic and any relay sit behind the gateway, and no client changes a line.',
+          bullets: [
+            'Many agents: one base URL, as many clients as you like, each with its own session',
+            'Many vendors: tried in order; a rate-limited or failing one yields on the same request',
+            'Configured once: xylem tui writes each agent’s config, backs up first, restores if broken',
+          ],
+        },
+        {
+          eyebrow: 'Vendors and keys',
+          h2: 'Keys in one place, one line to switch',
+          lead: 'Keys for OpenAI, Anthropic or any relay live in the gateway and are tried top to bottom. They never reach the client, the command line or a log.',
+          bullets: [
+            'Rotate a key once, every connected agent picks it up',
+            'A rate-limited or failing vendor yields to the next on the same request',
+            'xylem tui picks the agent and model, backs up first, restores if broken',
+          ],
+        },
+        {
+          eyebrow: 'Steady and cheap',
+          h2: 'Streaming, caching and the loop breaker live in the gateway',
+          lead: 'Stream requests go upstream over SSE and return chunk by chunk; Anthropic cache_control passes through, and stats keep cache writes apart from reads.',
+          bullets: [
+            'Near-real-time first token, deltas as the client expects',
+            'Cache hits counted on their own, so the bill makes sense',
+            'A session repeating one tool call gets stopped with a nudge',
+          ],
+        },
+        {
+          eyebrow: 'Observability',
+          h2: 'Every request shows where it landed and how fast',
+          lead: 'The console records the model the client asked for, the vendor and model the gateway chose, the result and the time it took. Fixes become trajectories that return with the next matching error.',
+          bullets: [
+            'Split by client, intent and model',
+            'Successful or failed fixes recorded; a matching error carries the fix',
+            'Model table syncs, new models usually need no code change or rebuild',
+          ],
+        },
       ],
     },
     install: [

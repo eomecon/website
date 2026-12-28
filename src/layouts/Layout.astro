@@ -8,10 +8,16 @@ import { HTML_LANG, LOCALES, type Locale } from '../i18n';
 interface Props {
   title: string;
   lang?: string;
+  /** 撑满整页：落地页用，去掉文档式窄容器与内边距 */
+  wide?: boolean;
+  /** 强制深色：落地页沿用产品自身的深色视觉 */
+  dark?: boolean;
+  /** 整屏吸附：一滑就到下一屏（落地页用） */
+  snap?: boolean;
 }
 
 const lang = (Astro.props.lang || 'zh') as Locale;
-const { title } = Astro.props;
+const { title, wide = false, dark = false, snap = false } = Astro.props;
 
 /** 同一页在其它语言下的地址，用于 hreflang */
 const rest = Astro.url.pathname.replace(new RegExp(`^/(${LOCALES.join('|')})(?=/|$)`), '');
@@ -22,7 +28,7 @@ const alternates = LOCALES.map((code) => ({
 ---
 
 <!doctype html>
-<html lang={HTML_LANG[lang]} class="h-full">
+<html lang={HTML_LANG[lang]} class:list={['h-full', dark && 'dark', snap && 'snap-page']}>
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content="eomecon - AI tool developer" />
@@ -36,6 +42,7 @@ const alternates = LOCALES.map((code) => ({
     ))}
     <link rel="alternate" hreflang="x-default" href="/zh" />
     <title>{title}</title>
+    <noscript><style>.scroll-fade{opacity:1 !important;transform:none !important}</style></noscript>
     <script is:inline>
       // Theme initialization - runs before render to prevent flash
       const theme = localStorage.getItem('theme');
@@ -47,7 +54,7 @@ const alternates = LOCALES.map((code) => ({
   <body class="min-h-full flex flex-col">
     <Starfield />
     <Header lang={lang} />
-    <main class="flex-1 container mx-auto px-4 py-8 max-w-5xl">
+    <main class={wide ? 'flex-1 w-full' : 'flex-1 container mx-auto px-4 py-8 max-w-5xl'}>
       <slot />
     </main>
     <Footer lang={lang} />
@@ -62,6 +69,54 @@ const alternates = LOCALES.map((code) => ({
             localStorage.setItem('theme', isDark ? 'dark' : 'light');
           });
         }
+
+        // 每个代码块一个复制按钮：博客、文档、项目页共用同一套外观
+        const isZh = document.documentElement.lang.startsWith('zh');
+        document.querySelectorAll('pre').forEach((pre) => {
+          if (pre.parentElement && pre.parentElement.classList.contains('code-shell')) return;
+          const shell = document.createElement('div');
+          shell.className = 'code-shell';
+          pre.parentNode.insertBefore(shell, pre);
+          shell.appendChild(pre);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'code-copy';
+          btn.textContent = isZh ? '复制' : 'Copy';
+          btn.addEventListener('click', async () => {
+            const text = pre.innerText;
+            try {
+              await navigator.clipboard.writeText(text);
+            } catch {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            btn.textContent = '✓';
+            btn.classList.add('is-done');
+            setTimeout(() => {
+              btn.textContent = isZh ? '复制' : 'Copy';
+              btn.classList.remove('is-done');
+            }, 1200);
+          });
+          shell.appendChild(btn);
+        });
+
+        // Scroll fade animation
+        const reveal = () => {
+          document.querySelectorAll('.scroll-fade:not(.is-visible)').forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.94) {
+              el.classList.add('is-visible');
+            }
+          });
+        };
+        window.addEventListener('scroll', reveal, { passive: true });
+        window.addEventListener('resize', reveal);
+        reveal();
       });
     </script>
   </body>

@@ -16,6 +16,12 @@
   --color-border-subtle: rgba(0, 0, 0, 0.05);
   --color-card: #ffffff;
   --color-card-hover: #f3f4f5;
+  /* 代码块：全站唯一一套，深色面板（与文档里的语法高亮同底） */
+  --color-code-bg: #24292e;
+  --color-code-fg: #e1e4e8;
+  /* 滚动条 */
+  --scrollbar-thumb: rgba(0, 0, 0, 0.18);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.34);
 }
 
 .dark {
@@ -31,6 +37,10 @@
   --color-border-subtle: rgba(255, 255, 255, 0.05);
   --color-card: rgba(255, 255, 255, 0.02);
   --color-card-hover: rgba(255, 255, 255, 0.04);
+  --color-code-bg: #24292e;
+  --color-code-fg: #e1e4e8;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.34);
 }
 
 * {
@@ -44,6 +54,47 @@ body {
   transition: background-color 0.3s, color 0.3s;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* 滚动条：全站统一，细、半透明，不再出现白条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  background-clip: content-box;
+  border: 2px solid transparent;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+/* 代码块是深色面板，滚动条在明亮模式下也走浅色 */
+pre {
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+pre::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+pre::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.4);
 }
 
 /* Typography */
@@ -139,20 +190,68 @@ code {
    Inside <pre>, reset the inline `code` chip: its background, border and padding would otherwise
    turn every block into a row of small tags. */
 pre {
-  background: var(--color-card);
-  border: 1px solid var(--color-border);
+  background: var(--color-code-bg);
+  border: 1px solid color-mix(in oklab, var(--color-code-fg) 12%, transparent);
   border-radius: 8px;
-  padding: 1rem;
+  padding: 14px 16px;
   margin-bottom: 1rem;
   overflow-x: auto;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--color-code-fg);
 }
 
 pre code {
   background: none;
   border: none;
   padding: 0;
-  font-size: 0.875em;
+  font-size: inherit;
+  font-family: inherit;
+  color: inherit;
+}
+
+/* 每个代码块右上角一个复制：博客、文档、项目页共用同一套 */
+.code-shell {
+  position: relative;
+}
+
+.code-shell > pre {
+  padding-right: 64px;
+}
+
+.code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1;
+  color: rgba(225, 228, 232, 0.62);
+  background: transparent;
+  border: 1px solid rgba(225, 228, 232, 0.18);
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.code-shell:hover .code-copy,
+.code-copy:focus-visible,
+.code-copy.is-done {
+  opacity: 1;
+}
+
+.code-copy:hover,
+.code-copy.is-done {
+  color: #ffffff;
+  border-color: rgba(225, 228, 232, 0.45);
+}
+
+@media (hover: none) {
+  .code-copy {
+    opacity: 1;
+  }
 }
 
 /* Selection guide */
@@ -212,4 +311,24 @@ header {
 /* Footer */
 footer {
   color: var(--color-text-muted);
+}
+
+/* Scroll fade animation */
+.scroll-fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

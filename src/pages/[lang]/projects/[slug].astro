@@ -18,139 +18,873 @@ const t = dict(lang);
 const project = localizedProject(Astro.props.project, lang);
 const isEn = lang === 'en';
 const label = (pair: { zh: string; en: string }) => (isEn ? pair.en : pair.zh);
-const features = project.features ? (isEn ? project.features.en : project.features.zh) : [];
+
+const story = project.story ? (isEn ? project.story.en : project.story.zh) : [];
+const points = project.points
+  ? isEn
+    ? project.points.en
+    : project.points.zh
+  : project.features
+    ? (isEn ? project.features.en : project.features.zh).map((text) => ({ t: text, d: undefined }))
+    : [];
+
+const installs = project.install ?? [];
+const hasStory = story.length > 0;
+const isXylem = project.slug === 'xylem';
+const docsHref = project.docs ? `/${lang}${project.docs}` : '';
+
+const copy = {
+  supported: isEn ? 'Supported' : '已支持',
+  running: isEn ? 'running' : '运行中',
+  models: isEn ? 'models' : '模型',
+  custom: isEn ? 'Custom' : '自定义',
+  intentWeights: isEn ? 'intent → weight' : '意图 → 权重',
+  qualityCost: isEn ? 'quality band · cost / latency weight' : '质量带 · 成本/延迟权重',
+  weekdays: isEn ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['一', '二', '三', '四', '五', '六'],
+  success: isEn ? '98.5% success' : '98.5% 成功',
+  avg: isEn ? '342ms avg' : '342ms 平均',
+  reqs: isEn ? '12.4k requests' : '12.4k 请求',
+  closingLead: isEn
+    ? 'Add a vendor and a model, point the agent’s base URL here; the gateway takes it from there.'
+    : '添一个厂商和模型，把 Agent 的 base URL 指过来，剩下的交给网关。',
+  meta: isEn ? 'Xylem Gateway · AI routing gateway' : 'Xylem Gateway · AI 路由网关',
+  installUsage: isEn ? 'Install · Usage' : '安装 · 用法',
+  installUsageH2: isEn ? 'Install it, then run it' : '装好，然后跑起来',
+  installUsageLead: isEn
+    ? 'The gateway waits at 127.0.0.1:10178; the four commands below are the ones you actually type.'
+    : '网关就在 127.0.0.1:10178 等着，下面四条是平时真正会敲的命令。',
+};
 ---
 
-<Layout title={`${project.name} - ${t['site.title']}`} lang={lang}>
-  <article class="py-8">
-    <a href={`/${lang}/projects`} class="text-sm mb-4 inline-block" style="color: var(--color-text-muted)">
-      ← {t['nav.projects']}
-    </a>
-    <h1 class="text-4xl font-bold mb-4">{project.name}</h1>
-    <p class="text-xl mb-8" style="color: var(--color-text-secondary)">
-      {label(project.description)}
-    </p>
+<Layout title={`${project.name} - ${t['site.title']}`} lang={lang} wide={true} snap={true}>
+  <div class="xp">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <a class="back" href={`/${lang}/projects`}>← {t['nav.projects']}</a>
+            <div class="eyebrow">{project.tags.join(' · ')}</div>
+            <h1 class="hero__title">{project.name}</h1>
+            <p class="hero__lead">{label(project.description)}</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href={docsHref || project.github}>{docsHref ? t['nav.docs'] : 'GitHub'}</a>
+              {project.github && (
+                <a class="btn btn--secondary" href={project.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              )}
+            </div>
+            {installs.length > 0 && (
+              <div class="install-strip">
+                <span class="install-strip__label">{t['projects.install']}</span>
+                <code class="install-strip__cmd">{installs[0]}</code>
+                <button class="copy-btn" type="button" data-copy={installs[0]} aria-label={t['projects.copy']}>
+                  {t['projects.copy']}
+                </button>
+              </div>
+            )}
+          </div>
 
-    <div class="mb-8 flex flex-wrap gap-3">
-      <a
-        href={project.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg no-underline"
-        style="background: var(--color-card); border: 1px solid var(--color-border); color: var(--color-text)"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-        </svg>
-        GitHub
-      </a>
-      {project.gitee && (
-        <a
-          href={project.gitee}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg no-underline"
-          style="background: var(--color-card); border: 1px solid var(--color-border); color: var(--color-text)"
-        >
-          <img src="/images/gitee-favicon.png" alt="" width="20" height="20" />
-          Gitee
-        </a>
-      )}
-      {project.gitcode && (
-        <a
-          href={project.gitcode}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg no-underline"
-          style="background: var(--color-card); border: 1px solid var(--color-border); color: var(--color-text)"
-        >
-          <img src="/images/gitcode-favicon.png" alt="" width="20" height="20" />
-          GitCode
-        </a>
-      )}
-      {project.docs && (
-        <a
-          href={`/${lang}${project.docs}`}
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg no-underline"
-          style="background: var(--color-primary); border: 1px solid var(--color-primary); color: #fff"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          </svg>
-          {t['nav.docs']}
-        </a>
-      )}
-    </div>
+          <div class="hero__visual" aria-hidden="true">
+            <svg viewBox="0 0 520 330" fill="none" xmlns="http://www.w3.org/2000/svg" class="diagram">
+              <g stroke="var(--xp-accent-text)" stroke-width="1.5" fill="color-mix(in oklab, var(--xp-accent) 6%, transparent)">
+                <rect x="6" y="28" width="132" height="46" rx="6" />
+                <rect x="6" y="102" width="132" height="46" rx="6" />
+                <rect x="6" y="176" width="132" height="46" rx="6" />
+                <rect x="6" y="250" width="132" height="46" rx="6" />
+              </g>
+              <g fill="var(--xp-ink)" font-size="13" font-family="var(--xp-font)" text-anchor="middle">
+                <text x="72" y="56">Claude Code</text>
+                <text x="72" y="130">Codex CLI</text>
+                <text x="72" y="204">OpenCode</text>
+                <text x="72" y="278">Hermes</text>
+              </g>
+              <g stroke="var(--xp-muted)" stroke-width="1" stroke-dasharray="4 3">
+                <line x1="138" y1="51" x2="214" y2="150" />
+                <line x1="138" y1="125" x2="214" y2="156" />
+                <line x1="138" y1="199" x2="214" y2="164" />
+                <line x1="138" y1="273" x2="214" y2="172" />
+              </g>
+              <rect x="214" y="120" width="128" height="84" rx="8" stroke="var(--xp-accent-text)" stroke-width="2" fill="color-mix(in oklab, var(--xp-accent) 12%, transparent)" />
+              <text x="278" y="156" text-anchor="middle" fill="var(--xp-accent-text)" font-size="15" font-weight="600" font-family="var(--xp-font)">Xylem</text>
+              <text x="278" y="178" text-anchor="middle" fill="var(--xp-accent-text)" font-size="12" font-family="var(--xp-font)">:10178</text>
+              <g stroke="var(--xp-muted)" stroke-width="1" stroke-dasharray="4 3">
+                <line x1="342" y1="142" x2="404" y2="86" />
+                <line x1="342" y1="162" x2="404" y2="162" />
+                <line x1="342" y1="182" x2="404" y2="238" />
+              </g>
+              <g stroke="var(--xp-line-strong)" stroke-width="1.5" fill="var(--xp-surface)">
+                <rect x="404" y="62" width="110" height="48" rx="6" />
+                <rect x="404" y="138" width="110" height="48" rx="6" />
+                <rect x="404" y="214" width="110" height="48" rx="6" />
+              </g>
+              <g fill="var(--xp-ink)" font-size="13" font-family="var(--xp-font)" text-anchor="middle">
+                <text x="459" y="91">OpenAI</text>
+                <text x="459" y="167">Anthropic</text>
+                <text x="459" y="243">{isEn ? 'Any vendor' : '任意厂商'}</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="flex flex-wrap gap-2">
-      {project.tags.map((tag) => <span class="tag">{tag}</span>)}
-    </div>
-
-    {project.features && (
-      <section class="mt-12">
-        <h2 class="text-2xl font-bold mb-4">{t['projects.features']}</h2>
-        <ul class="space-y-4">
-          {features.filter((_: string, i: number) => i % 2 === 0).map((title: string, i: number) => {
-            const desc = features[i * 2 + 1];
-            return (
-              <li class="flex gap-3">
-                <span style="color: var(--color-text-muted)">—</span>
-                <div>
-                  <span class="font-semibold">{title}</span>
-                  {desc && <span class="block text-sm" style="color: var(--color-text-muted)">{desc}</span>}
+    <!-- STORY: one section per screen -->
+    {hasStory
+      ? story.map((s, i) => (
+          <section class:list={['section', i % 2 === 1 && 'section--alt']}>
+            <div class="wrap">
+              <div class="eyebrow scroll-fade">{s.eyebrow}</div>
+              <h2 class="scroll-fade">{s.h2}</h2>
+              <div class="section__grid">
+                <div class="section__copy">
+                  <p class="section__lead scroll-fade">{s.lead}</p>
+                  <ul class="section__points scroll-fade">
+                    {s.bullets.map((b) => <li>{b}</li>)}
+                  </ul>
                 </div>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    )}
+                {isXylem && (
+                  <div class="section__visual scroll-fade" aria-hidden="true">
+                    {i === 0 && (
+                      <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="diagram">
+                        <g stroke="var(--xp-accent-text)" stroke-width="1.5" fill="color-mix(in oklab, var(--xp-accent) 5%, transparent)">
+                          <rect x="14" y="16" width="176" height="136" rx="8" />
+                          <rect x="210" y="16" width="176" height="136" rx="8" />
+                          <rect x="14" y="168" width="176" height="136" rx="8" />
+                          <rect x="210" y="168" width="176" height="136" rx="8" />
+                        </g>
+                        <g font-size="13" font-weight="500" font-family="var(--xp-font)" fill="var(--xp-ink)">
+                          <text x="38" y="66">Claude Code</text>
+                          <text x="234" y="66">Codex CLI</text>
+                          <text x="38" y="218">OpenCode</text>
+                          <text x="234" y="218">Hermes</text>
+                        </g>
+                        <g font-size="10" font-family="var(--xp-font)" fill="var(--xp-accent-text)">
+                          <text x="38" y="130">✓ {copy.supported}</text>
+                          <text x="234" y="130">✓ {copy.supported}</text>
+                          <text x="38" y="282">✓ {copy.supported}</text>
+                          <text x="234" y="282">✓ {copy.supported}</text>
+                        </g>
+                        <g stroke="var(--xp-accent-text)" stroke-width="1.5" fill="none" opacity="0.65">
+                          <circle cx="64" cy="100" r="13" />
+                          <rect x="250" y="87" width="26" height="26" rx="4" />
+                          <circle cx="64" cy="252" r="13" />
+                          <polygon points="298,239 312,253 298,267 284,253" />
+                        </g>
+                      </svg>
+                    )}
+                    {i === 1 && (
+                      <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="diagram">
+                        <rect x="14" y="18" width="202" height="80" rx="8" stroke="var(--xp-accent-text)" stroke-width="1.5" fill="color-mix(in oklab, var(--xp-accent) 6%, transparent)" />
+                        <text x="36" y="50" fill="var(--xp-ink)" font-size="13" font-weight="600" font-family="var(--xp-font)">OpenAI</text>
+                        <text x="36" y="72" fill="var(--xp-muted)" font-size="10" font-family="var(--xp-font)">4 {copy.models} · {copy.running}</text>
+                        <circle cx="196" cy="38" r="5" fill="var(--xp-accent-text)" />
+                        <g stroke="var(--xp-line-strong)" stroke-width="1.5" fill="var(--xp-surface)">
+                          <rect x="14" y="118" width="202" height="80" rx="8" />
+                          <rect x="14" y="218" width="202" height="80" rx="8" />
+                        </g>
+                        <text x="36" y="150" fill="var(--xp-ink)" font-size="13" font-weight="600" font-family="var(--xp-font)">Anthropic</text>
+                        <text x="36" y="172" fill="var(--xp-muted)" font-size="10" font-family="var(--xp-font)">3 {copy.models} · {copy.running}</text>
+                        <circle cx="196" cy="138" r="5" fill="var(--xp-accent-text)" />
+                        <text x="36" y="250" fill="var(--xp-ink)" font-size="13" font-weight="600" font-family="var(--xp-font)">{copy.custom}</text>
+                        <text x="36" y="272" fill="var(--xp-muted)" font-size="10" font-family="var(--xp-font)">2 {copy.models} · {copy.running}</text>
+                        <circle cx="196" cy="238" r="5" fill="var(--xp-accent-text)" />
+                        <rect x="242" y="68" width="142" height="182" rx="8" stroke="var(--xp-line-strong)" stroke-width="1" fill="var(--xp-surface)" />
+                        <g font-size="10" font-family="var(--xp-font)">
+                          <text x="260" y="94" fill="var(--xp-ink)">gpt-4o</text>
+                          <text x="260" y="118" fill="var(--xp-ink)">claude-sonnet-4</text>
+                          <text x="260" y="142" fill="var(--xp-ink)">gpt-4o-mini</text>
+                          <text x="260" y="166" fill="var(--xp-muted)">custom-model</text>
+                        </g>
+                        <g fill="var(--xp-accent-text)">
+                          <rect x="260" y="100" width="20" height="4" rx="2" />
+                          <rect x="260" y="124" width="16" height="4" rx="2" />
+                          <rect x="260" y="148" width="12" height="4" rx="2" />
+                        </g>
+                      </svg>
+                    )}
+                    {i === 2 && (
+                      <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="diagram">
+                        <rect x="18" y="20" width="364" height="280" rx="8" stroke="var(--xp-line-strong)" stroke-width="1" fill="var(--xp-surface)" />
+                        <text x="42" y="52" fill="var(--xp-muted)" font-size="11" font-family="var(--xp-font)">{copy.intentWeights}</text>
+                        <g font-size="11" font-family="var(--xp-font)">
+                          <text x="42" y="88" fill="var(--xp-ink)">chat</text>
+                          <rect x="118" y="78" width="150" height="8" rx="4" fill="var(--xp-accent-text)" opacity="0.85" />
+                          <text x="284" y="88" fill="var(--xp-muted)">0.75 / 0.25</text>
+                          <text x="42" y="128" fill="var(--xp-ink)">code</text>
+                          <rect x="118" y="118" width="120" height="8" rx="4" fill="var(--xp-accent-text)" opacity="0.7" />
+                          <text x="284" y="128" fill="var(--xp-muted)">0.60 / 0.40</text>
+                          <text x="42" y="168" fill="var(--xp-ink)">reason</text>
+                          <rect x="118" y="158" width="135" height="8" rx="4" fill="var(--xp-accent-text)" opacity="0.78" />
+                          <text x="284" y="168" fill="var(--xp-muted)">0.70 / 0.30</text>
+                          <text x="42" y="208" fill="var(--xp-ink)">long</text>
+                          <rect x="118" y="198" width="140" height="8" rx="4" fill="var(--xp-accent-text)" opacity="0.8" />
+                          <text x="284" y="208" fill="var(--xp-muted)">0.70 / 0.30</text>
+                        </g>
+                        <line x1="42" y1="238" x2="358" y2="238" stroke="var(--xp-line)" stroke-width="1" />
+                        <text x="42" y="264" fill="var(--xp-muted)" font-size="10" font-family="var(--xp-font)">{copy.qualityCost}</text>
+                        <rect x="42" y="274" width="316" height="6" rx="3" fill="var(--xp-accent-text)" opacity="0.25" />
+                        <rect x="42" y="274" width="204" height="6" rx="3" fill="var(--xp-accent-text)" />
+                      </svg>
+                    )}
+                    {i === 3 && (
+                      <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="diagram">
+                        <rect x="22" y="20" width="356" height="200" rx="8" stroke="var(--xp-line-strong)" stroke-width="1" fill="var(--xp-surface)" />
+                        <g stroke="var(--xp-line)" stroke-width="0.5">
+                          <line x1="22" y1="70" x2="378" y2="70" />
+                          <line x1="22" y1="120" x2="378" y2="120" />
+                          <line x1="22" y1="170" x2="378" y2="170" />
+                        </g>
+                        <g fill="var(--xp-accent-text)">
+                          <rect x="46" y="120" width="30" height="100" rx="3" opacity="0.8" />
+                          <rect x="94" y="80" width="30" height="140" rx="3" opacity="0.9" />
+                          <rect x="142" y="140" width="30" height="80" rx="3" opacity="0.7" />
+                          <rect x="190" y="60" width="30" height="160" rx="3" />
+                          <rect x="238" y="100" width="30" height="120" rx="3" opacity="0.85" />
+                          <rect x="286" y="90" width="30" height="130" rx="3" opacity="0.75" />
+                        </g>
+                        <g font-size="10" font-family="var(--xp-font)" fill="var(--xp-muted)" text-anchor="middle">
+                          {copy.weekdays.map((d, k) => <text x={61 + k * 48} y="238">{d}</text>)}
+                        </g>
+                        <g font-size="11" font-family="var(--xp-font)" fill="var(--xp-ink)" text-anchor="middle">
+                          <rect x="22" y="256" width="110" height="30" rx="6" stroke="var(--xp-line-strong)" fill="var(--xp-surface)" />
+                          <text x="77" y="276">{copy.success}</text>
+                          <rect x="146" y="256" width="110" height="30" rx="6" stroke="var(--xp-line-strong)" fill="var(--xp-surface)" />
+                          <text x="201" y="276">{copy.avg}</text>
+                          <rect x="270" y="256" width="108" height="30" rx="6" stroke="var(--xp-line-strong)" fill="var(--xp-surface)" />
+                          <text x="324" y="276">{copy.reqs}</text>
+                        </g>
+                      </svg>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        ))
+      : points.length > 0 && (
+          <section class="section">
+            <div class="wrap">
+              <div class="section__copy section__copy--full">
+                <div class="eyebrow scroll-fade">{project.tags.join(' · ')}</div>
+                <h2 class="scroll-fade">{t['projects.features']}</h2>
+                <ul class="section__points section__points--wide scroll-fade">
+                  {points.map((p) => <li>{p.t}{p.d ? `：${p.d}` : ''}</li>)}
+                </ul>
+              </div>
+            </div>
+          </section>
+        )}
 
+    <!-- DATABASES -->
     {project.databases && (
-      <section class="mt-12">
-        <h2 class="text-2xl font-bold mb-4">{t['projects.databases']}</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm border-collapse">
-            <thead>
-              <tr style="border-bottom: 1px solid var(--color-border)">
-                <th class="text-left py-2 pr-4 font-semibold">{t['projects.databaseType']}</th>
-                <th class="text-left py-2 pr-4 font-semibold">{t['projects.databasePort']}</th>
-                <th class="text-left py-2 font-semibold">{t['projects.databaseNote']}</th>
-              </tr>
-            </thead>
-            <tbody>
+      <section class="section section--alt">
+        <div class="wrap">
+          <div class="section__copy section__copy--full">
+            <h2 class="scroll-fade">{t['projects.databases']}</h2>
+            <ul class="section__points section__points--wide scroll-fade">
               {project.databases.map((db) => (
-                <tr style="border-bottom: 1px solid var(--color-border)">
-                  <td class="py-2 pr-4"><code>{db.type}</code></td>
-                  <td class="py-2 pr-4" style="color: var(--color-text-secondary)">{db.port}</td>
-                  <td class="py-2" style="color: var(--color-text-secondary)">{label(db.note)}</td>
-                </tr>
+                <li><span class="mono">{db.type}</span> · {db.port} · {label(db.note)}</li>
               ))}
-            </tbody>
-          </table>
+            </ul>
+          </div>
         </div>
       </section>
     )}
 
-    {project.install && (
-      <section class="mt-12">
-        <h2 class="text-2xl font-bold mb-4">{t['projects.install']}</h2>
-        <pre
-          class="text-sm rounded-lg p-4 overflow-x-auto"
-          style="background: var(--color-card); border: 1px solid var(--color-border)"
-        ><code>{project.install.join('\n')}</code></pre>
+    <!-- INSTALL + USAGE: one card, not two screens -->
+    {(installs.length > 0 || project.usage) && (
+      <section class="section section--alt">
+        <div class="wrap">
+          <div class="eyebrow scroll-fade">{copy.installUsage}</div>
+          <h2 class="scroll-fade">{copy.installUsageH2}</h2>
+          <div class="section__grid">
+            <div class="section__copy">
+              <p class="section__lead scroll-fade">{copy.installUsageLead}</p>
+              {installs.length > 0 && (
+                <div class="stack scroll-fade">
+                  {installs.map((line) => (
+                    <pre><code>{line}</code></pre>
+                  ))}
+                </div>
+              )}
+            </div>
+            {project.usage && (
+              <div class="section__visual scroll-fade">
+                <pre><code>{project.usage}</code></pre>
+              </div>
+            )}
+          </div>
+
+          <div class="closing-actions">
+            <div class="btn-row scroll-fade">
+              {project.github && (
+                <a class="btn btn--primary" href={project.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              )}
+              {docsHref && <a class="btn btn--secondary" href={docsHref}>{t['nav.docs']}</a>}
+              {project.gitee && (
+                <a class="btn btn--secondary" href={project.gitee} target="_blank" rel="noopener noreferrer">Gitee</a>
+              )}
+              {project.gitcode && (
+                <a class="btn btn--secondary" href={project.gitcode} target="_blank" rel="noopener noreferrer">GitCode</a>
+              )}
+            </div>
+            <p class="closing__meta scroll-fade">
+              {copy.meta} · <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+          </div>
+        </div>
       </section>
     )}
 
-    {project.usage && (
-      <section class="mt-12">
-        <h2 class="text-2xl font-bold mb-4">{t['projects.usage']}</h2>
-        <pre
-          class="text-sm rounded-lg p-4 overflow-x-auto"
-          style="background: var(--color-card); border: 1px solid var(--color-border)"
-        ><code>{project.usage}</code></pre>
-      </section>
-    )}
-  </article>
+  </div>
 </Layout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy') || '';
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        const prev = btn.textContent;
+        btn.textContent = '✓';
+        btn.classList.add('is-done');
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('is-done');
+        }, 1200);
+      });
+    });
+  });
+</script>
+
+<style>
+  /* 骨架照 /ui/：深/浅两套同构，一屏一节，全部落在同一条栏线上 */
+  .xp {
+    --xp-nav: 68px;
+    --xp-alt: rgba(0, 0, 0, 0.025);
+    --xp-panel: #ffffff;
+    --xp-ink: #111111;
+    --xp-muted: #5f6368;
+    --xp-accent: #cdf585;
+    --xp-accent-strong: #a8dd5e;
+    --xp-accent-text: #3f5c00;
+    --xp-accent-ink: #0f0f0f;
+    --xp-line: color-mix(in oklab, var(--xp-ink) 12%, transparent);
+    --xp-line-strong: color-mix(in oklab, var(--xp-ink) 24%, transparent);
+    --xp-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --xp-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    background: transparent;
+    color: var(--xp-ink);
+    font-family: var(--xp-font);
+  }
+
+  :global(html.dark) .xp {
+    --xp-alt: rgba(255, 255, 255, 0.03);
+    --xp-panel: rgba(255, 255, 255, 0.06);
+    --xp-ink: #ffffff;
+    --xp-muted: #9a9a9a;
+    --xp-accent: #dafa9c;
+    --xp-accent-strong: #dafa9c;
+    --xp-accent-text: #dafa9c;
+    --xp-line: color-mix(in oklab, var(--xp-ink) 12%, transparent);
+    --xp-line-strong: color-mix(in oklab, var(--xp-ink) 24%, transparent);
+  }
+
+  .xp a {
+    color: inherit;
+  }
+
+  /* 一滑到下一屏：整页吸附（Apple 那种轻轻一滑就上来） */
+  :global(html.snap-page) {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 68px;
+    scroll-behavior: smooth;
+  }
+
+  :global(html.snap-page) .xp .hero,
+  :global(html.snap-page) .xp .section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  :global(html.snap-page footer) {
+    scroll-snap-align: end;
+  }
+
+  @media (max-width: 900px) {
+    :global(html.snap-page) {
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.snap-page) {
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+    }
+  }
+
+
+  .xp .wrap {
+    width: min(100% - 3rem, 1200px);
+    margin-inline: auto;
+  }
+
+  .xp .eyebrow {
+    font-family: var(--xp-mono);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--xp-accent-text);
+    margin-bottom: 14px;
+  }
+
+  /* ---------- hero: the first screen, words left, drawing right ---------- */
+  .xp .hero {
+    min-height: calc(100svh - var(--xp-nav));
+    display: flex;
+    align-items: center;
+    padding: 3rem 0 3rem;
+  }
+
+  .xp .hero__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+  }
+
+  .xp .hero__copy {
+    grid-column: 1 / 7;
+    min-width: 0;
+  }
+
+  .xp .hero__visual {
+    grid-column: 7 / 13;
+    animation: xp-enter 0.8s cubic-bezier(.2, .8, .2, 1) 0.22s both;
+  }
+
+  @keyframes xp-enter {
+    from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+
+  .xp .back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-size: 13px;
+    color: var(--xp-muted);
+    text-decoration: none;
+  }
+
+  .xp .back:hover {
+    color: var(--xp-ink);
+  }
+
+  .xp .hero__title {
+    margin: 0;
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--xp-ink);
+  }
+
+  .xp .hero__lead {
+    margin: 18px 0 0;
+    max-width: 46ch;
+    font-size: clamp(17px, 1.6vw, 20px);
+    line-height: 1.55;
+    color: var(--xp-muted);
+  }
+
+  .xp .btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .xp .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    font-family: var(--xp-font);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    transition: background 150ms cubic-bezier(.2, .8, .2, 1), color 150ms, border-color 150ms, transform 150ms;
+  }
+
+  .xp .btn:active {
+    transform: translateY(1px);
+  }
+
+  .xp .btn--primary {
+    background: var(--xp-accent-strong);
+    border-color: var(--xp-accent-strong);
+    color: var(--xp-accent-ink);
+  }
+
+  .xp .btn--primary:hover {
+    background: color-mix(in oklab, var(--xp-accent-strong) 84%, var(--xp-ink));
+    color: var(--xp-accent-ink);
+  }
+
+  .xp .btn--secondary {
+    background: transparent;
+    border-color: var(--xp-line-strong);
+    color: var(--xp-ink);
+  }
+
+  .xp .btn--secondary:hover {
+    border-color: color-mix(in oklab, var(--xp-ink) 42%, transparent);
+    background: color-mix(in oklab, var(--xp-ink) 5%, transparent);
+  }
+
+  .xp .install-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+    padding: 8px 12px;
+    max-width: 100%;
+    background: var(--color-code-bg);
+    border: 1px solid color-mix(in oklab, var(--color-code-fg) 12%, transparent);
+    border-radius: 8px;
+  }
+
+  .xp .install-strip__label {
+    flex: none;
+    font-family: var(--xp-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--xp-accent);
+  }
+
+  .xp .install-strip__cmd {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: var(--xp-mono);
+    font-size: 13px;
+    color: var(--color-code-fg);
+  }
+
+  .xp .copy-btn {
+    flex: none;
+    padding: 4px 10px;
+    font-family: var(--xp-mono);
+    font-size: 12px;
+    color: var(--xp-muted);
+    background: transparent;
+    border: 1px solid var(--xp-line-strong);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: color 150ms, border-color 150ms;
+  }
+
+  .xp .copy-btn {
+    color: rgba(225, 228, 232, 0.62);
+    border-color: rgba(225, 228, 232, 0.18);
+  }
+
+  .xp .copy-btn:hover,
+  .xp .copy-btn.is-done {
+    color: #ffffff;
+    border-color: rgba(225, 228, 232, 0.45);
+  }
+
+  .xp .diagram {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ---------- sections: one screen each, h2 first on the left line ---------- */
+  .xp .section {
+    min-height: calc(100svh - var(--xp-nav));
+    display: flex;
+    align-items: flex-start;
+    padding: 3.25rem 0 3rem;
+  }
+
+  .xp .section--alt {
+    background: var(--xp-alt);
+  }
+
+  .xp .section__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    margin-top: 32px;
+  }
+
+  .xp .section__copy {
+    grid-column: 1 / 7;
+    min-width: 0;
+  }
+
+  .xp .section__copy--full {
+    grid-column: 1 / -1;
+  }
+
+  .xp .section__visual {
+    grid-column: 7 / 13;
+    min-width: 0;
+  }
+
+  .xp h2 {
+    margin: 0;
+    font-family: var(--xp-font);
+    font-size: clamp(30px, 3.4vw, 48px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--xp-ink);
+  }
+
+  .xp .section__lead {
+    margin: 0;
+    max-width: 52ch;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--xp-muted);
+  }
+
+  .xp .section__points {
+    display: grid;
+    gap: 14px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .xp .section__points--wide {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px 40px;
+    margin-top: 24px;
+  }
+
+  .xp .section__points li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: color-mix(in oklab, var(--xp-ink) 82%, var(--xp-bg));
+  }
+
+  .xp .section__points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--xp-accent-text);
+  }
+
+  .xp .mono {
+    font-family: var(--xp-mono);
+    font-size: 13px;
+    color: var(--xp-accent-text);
+  }
+
+  /* ---------- 代码块：沿用全站唯一一套（global.css 的 pre + .code-shell） ---------- */
+  .xp .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .xp .stack pre {
+    margin-bottom: 0;
+  }
+
+  .xp .section__visual pre {
+    margin-bottom: 0;
+  }
+
+  .xp .section__visual .code-shell {
+    width: 100%;
+  }
+
+  /* ---------- closing: same ground, words on the left line ---------- */
+  .xp .closing-actions {
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid var(--xp-line);
+  }
+
+  .xp .closing-actions .btn-row {
+    margin-top: 0;
+  }
+
+  .xp .closing__meta {
+    margin: 20px 0 0;
+    font-size: 13px;
+    color: var(--xp-muted);
+  }
+
+  .xp .closing__meta a {
+    color: var(--xp-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .xp .closing__meta a:hover {
+    color: var(--xp-ink);
+  }
+
+  /* ---------- apple fade-in: 位移 + 虚化一起收，节内按顺序跟上 ---------- */
+  .xp .scroll-fade {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(6px);
+    transition:
+      opacity 0.7s cubic-bezier(.2, .8, .2, 1),
+      transform 0.7s cubic-bezier(.2, .8, .2, 1),
+      filter 0.7s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .xp .scroll-fade.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .xp .wrap > .scroll-fade:nth-child(2) {
+    transition-delay: 70ms;
+  }
+
+  .xp .wrap > .scroll-fade:nth-child(3) {
+    transition-delay: 140ms;
+  }
+
+  .xp .section__copy > .scroll-fade:nth-child(2) {
+    transition-delay: 70ms;
+  }
+
+  .xp .section__copy > .scroll-fade:nth-child(3) {
+    transition-delay: 140ms;
+  }
+
+  .xp .section__copy > .scroll-fade:nth-child(4) {
+    transition-delay: 210ms;
+  }
+
+  .xp .section__visual.scroll-fade {
+    transition-delay: 120ms;
+  }
+
+  /* 首屏：逐行登场，图随后 */
+  .xp .hero__copy > * {
+    animation: xp-enter 0.7s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .xp .hero__copy > *:nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .xp .hero__copy > *:nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .xp .hero__copy > *:nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  .xp .hero__copy > *:nth-child(5) {
+    animation-delay: 240ms;
+  }
+
+  .xp .hero__copy > *:nth-child(6) {
+    animation-delay: 300ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .xp .hero__copy > *,
+    .xp .hero__visual {
+      animation: none;
+    }
+
+    .xp .scroll-fade {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      transition: none;
+    }
+  }
+
+  /* ---------- responsive: below 900 the split stacks, text first ---------- */
+  @media (max-width: 900px) {
+    .xp .hero {
+      min-height: auto;
+      padding: 2.5rem 0 2rem;
+    }
+
+    .xp .hero__grid,
+    .xp .section__grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .xp .hero__copy,
+    .xp .hero__visual,
+    .xp .section__copy,
+    .xp .section__visual {
+      grid-column: 1 / -1;
+    }
+
+    .xp .section {
+      min-height: auto;
+      padding: 2.5rem 0;
+    }
+
+  }
+
+  @media (max-width: 600px) {
+    .xp .wrap {
+      width: min(100% - 2rem, 1200px);
+    }
+
+    .xp .btn {
+      width: 100%;
+    }
+
+    .xp .install-strip {
+      flex-wrap: wrap;
+    }
+
+  }
+</style>
